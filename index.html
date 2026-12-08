@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b6b">
+<title>Sabarimala Yatra Guide</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Sabarimala Yatra Guide","short_name":"Yatra Guide","start_url":".","display":"standalone","background_color":"#fbf6ea","theme_color":"#0f6b6b"}'>
+<style>
+:root{--bg:#fbf6ea;--card:#fffdf7;--ink:#1f2a2a;--mut:#667070;--sf:#e8890c;--sf2:#fff0d6;--tl:#0f6b6b;--tl2:#dff1ef;--ok:#1b7a43;--okb:#dff3e6;--wn:#a35d00;--wnb:#ffe9c2;--no:#a3302b;--nob:#fbdedb;--bd:#eadfc6;--sh:0 2px 10px rgba(80,55,10,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121816;--card:#1b2421;--ink:#f1ece0;--mut:#a5b0ab;--sf2:#3a2a10;--tl2:#16403f;--okb:#17372a;--wnb:#40300f;--nob:#3f1d1b;--bd:#2c3935;--ok:#6fd49a;--wn:#f0b45c;--no:#f09a94;--tl:#5cc4c0;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Telugu","Nirmala UI",sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:linear-gradient(135deg,#0f6b6b,#0b4f55 60%,#8a4a07);color:#fff;padding:18px 16px 14px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;max-width:760px;margin:auto}
+h1{font-size:22px;margin:0;line-height:1.2}
+.sub{font-size:13px;opacity:.85;margin-top:2px}
+.lang{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#fff;font:600 14px inherit;padding:9px 13px;border-radius:999px;min-height:40px}
+.lang button.on{background:#fff;color:#0b4f55}
+.ctl{max-width:760px;margin:12px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.ctl select,.ctl button{font:600 15px inherit;min-height:46px;border-radius:14px;border:0;padding:0 12px}
+.ctl select{flex:1;min-width:150px;background:#fff;color:#1f2a2a}
+.ctl button{background:var(--sf);color:#fff}
+.stat{max-width:760px;margin:8px auto 0;font-size:13px;opacity:.9}
+main{max-width:760px;margin:auto;padding:12px 14px 90px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5;margin:0 -14px;padding-left:14px;padding-right:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:600 15px inherit;border-radius:999px;padding:0 16px;min-height:46px}
+.tab.on{background:var(--tl);border-color:var(--tl);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#0b1b19}}
+.sortrow{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:8px}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:600 14px inherit;border-radius:12px;padding:0 12px;min-height:40px}
+.chip.on{background:var(--sf2);border-color:var(--sf);color:var(--wn)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sf)}
+.card.kl:before{background:var(--tl)}
+.card.vis{opacity:.82}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.num{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.card h3{margin:2px 0 0;font-size:18px;line-height:1.3}
+.card .alt{font-size:15px;color:var(--mut)}
+.dist{text-align:right;flex:none;font-weight:700;color:var(--tl);font-size:19px;line-height:1.1}
+.dist small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.b{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--tl2);color:var(--tl)}
+.b.ok{background:var(--okb);color:var(--ok)}.b.wn{background:var(--wnb);color:var(--wn)}.b.no{background:var(--nob);color:var(--no)}
+.meta{font-size:14px;color:var(--mut)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;text-align:center;text-decoration:none;border:0;font:700 16px inherit;min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--sf);color:#fff}.btn.s{background:var(--tl2);color:var(--tl)}
+.btn.v{flex:none;width:54px;background:var(--card);border:1.5px solid var(--bd);color:var(--mut);font-size:22px}
+.btn.v.on{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.ov{position:fixed;inset:0;background:rgba(10,20,20,.55);z-index:20;display:none}
+.ov.show{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
+.sheet h2{margin:4px 0 0;font-size:21px;line-height:1.25}
+.x{position:sticky;top:0;float:right;border:0;background:var(--card);color:var(--ink);width:46px;height:46px;border-radius:50%;font-size:22px;box-shadow:var(--sh)}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-top:10px}
+.sec h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--sf)}
+.sec p{margin:0}
+textarea{width:100%;min-height:80px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--ink);font:16px inherit;padding:10px}
+.em{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
+.em b{font-size:22px;color:var(--no)}
+.chk{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--bd);min-height:52px}
+.chk input{width:26px;height:26px;accent-color:var(--tl);flex:none}
+.note{background:var(--wnb);color:var(--wn);border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:12px}
+h5{font-size:17px;margin:18px 0 8px}
+footer{font-size:12px;color:var(--mut);text-align:center;padding:0 16px 24px}
+.pic{height:104px;border-radius:14px;overflow:hidden;margin:2px 0 10px;position:relative;background:var(--tl2)}.pic.big{height:170px;margin-top:6px}.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic .tag{position:absolute;left:8px;bottom:6px;font-size:11px;font-weight:600;background:rgba(255,255,255,.8);color:#444;padding:2px 8px;border-radius:999px}.pic img~.tag{display:none}
+.sum{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 14px;margin-bottom:12px}.sum b{color:var(--tl)}.pn{display:flex;gap:8px;margin-top:8px}.pn button{flex:1;text-align:left;border:1.5px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 10px;font:600 13px/1.35 inherit;min-height:60px}
+.st,.lg{display:grid;grid-template-columns:46px 1fr;position:relative}.st:before,.lg:before{content:'';position:absolute;left:21px;top:0;bottom:0;width:4px;background:var(--sf)}.st.kl:before,.lg.kl:before{background:var(--tl)}.rail{display:flex;justify-content:center;padding-top:7px;z-index:1}.dot{width:34px;height:34px;border-radius:50%;background:var(--card);border:4px solid var(--sf);color:var(--ink);font:700 13px inherit;display:flex;align-items:center;justify-content:center;padding:0}.st.kl .dot{border-color:var(--tl)}.st.here .dot{background:var(--sf);color:#fff;box-shadow:0 0 0 6px rgba(232,137,12,.28)}
+.srow{width:100%;text-align:left;border:0;background:none;color:var(--ink);font:600 16px/1.3 inherit;padding:8px 4px;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px}.srow small{color:var(--tl);font-weight:700;white-space:nowrap;font-size:14px}.lgt{font-size:13px;color:var(--mut);padding:12px 4px;display:flex;align-items:center}.you{border:2px dashed var(--sf);background:var(--sf2);color:var(--wn);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin:6px 0 2px}.pnl{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin:2px 0 10px}.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--bd)}.kv b{text-align:right}
+.ph{position:absolute;right:8px;bottom:6px;z-index:2;font-size:12px;font-weight:700;background:var(--sf);color:#fff;padding:6px 11px;border-radius:999px;text-decoration:none}
+.pf{display:grid;gap:6px;margin-bottom:12px}.pf label{font-size:13px;font-weight:700;color:var(--mut)}.pf select{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:600 15px inherit;padding:0 10px}.sw{border:1.5px solid var(--bd);background:var(--card);color:var(--tl);border-radius:12px;min-height:44px;font:700 18px inherit}
+.ctl .sw2{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.2);padding:0 14px;flex:none}.trk{width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.4);position:relative;transition:.2s;flex:none}.trk i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.ctl .sw2.on .trk{background:#3ddc84}.sw2.on .trk i{left:23px}#shr,#spt{flex:1;min-width:120px}#shr{background:#fff;color:#0b4f55}
+#sup{max-width:760px;margin:0 auto;padding:0 14px 14px}.sup{background:linear-gradient(135deg,var(--sf2),var(--card));border:1.5px solid var(--sf);border-radius:20px;padding:14px}.sup h4{margin:0 0 4px;font-size:18px}.sup p{margin:0 0 10px;font-size:15px}.upi{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border:1.5px dashed var(--sf);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:10px}.upi b{font-size:16px;word-break:break-all}.upi button{border:0;background:var(--tl);color:#fff;font:700 14px inherit;border-radius:10px;min-height:42px;padding:0 14px}
+.mapbox{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:6px;overflow:hidden}.mapbox svg{width:100%;height:auto;display:block}
+.fs{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.fs.show{display:flex}.fsh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,#0f6b6b,#0b4f55);color:#fff;font-size:17px}.x2{border:0;background:rgba(255,255,255,.2);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px}.fsmap{flex:1;min-height:0;padding:8px}.fsmap svg{width:100%;height:100%;display:block}.fsb{max-height:40vh;overflow:auto;padding:8px 14px 14px;border-top:1px solid var(--bd);background:var(--card)}
+.drow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--bd);border-left:6px solid var(--sf);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:58px;font:600 16px/1.3 inherit}.drow.kl{border-left-color:var(--tl)}.dn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sf2);color:var(--wn);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}.dnm{flex:1;min-width:0}.dnm small{display:block;font-weight:400;color:var(--mut);font-size:13px}.dd{flex:none;text-align:right;color:var(--tl);font-weight:800;white-space:nowrap}.dd small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+</style>
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@600;700&display=swap' rel='stylesheet'>
+<style>
+/* ===== Heritage theme: classical temple look ===== */
+:root{--bg:#f6eedb;--card:#fffbf0;--ink:#2b1c10;--mut:#7b6a56;--sf:#b8741a;--sf2:#f8e8c2;--tl:#0c5a52;--tl2:#e3efe8;--bd:#e4d3ab;--wnb:#fbe9bf;--wn:#8a5300;--sh:0 14px 30px -18px rgba(94,56,12,.5);--head:#6b1d1d;--gold:#d4a437;--gold2:#f2d683}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15100b;--card:#201912;--ink:#f4ead6;--mut:#b6a68e;--sf:#e2aa4c;--sf2:#3b2b12;--tl:#62c6b7;--tl2:#16403a;--bd:#3b3021;--wnb:#40300f;--wn:#f0b45c;--sh:none;--head:#f2d683}body{background:var(--bg)!important}}
+body{font-family:Inter,'Noto Sans Telugu',system-ui,-apple-system,'Segoe UI','Nirmala UI',sans-serif;background:radial-gradient(900px 420px at 50% -120px,rgba(255,244,214,.95),transparent),var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{position:relative;overflow:hidden;background:linear-gradient(160deg,#3f0f0f 0%,#6b1d1d 50%,#40260c 100%);border-radius:0 0 30px 30px;border-bottom:3px solid var(--gold);padding:24px 16px 16px;box-shadow:0 12px 30px -14px rgba(60,15,5,.7)}
+header:before{content:'';position:absolute;left:0;right:0;top:0;height:9px;background:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2716%27%20height=%279%27%3E%3Cpath%20d=%27M8%200l5%204.5-5%204.5-5-4.5z%27%20fill=%27%23d4a437%27/%3E%3C/svg%3E) repeat-x center;opacity:.9}
+header:after{content:'';position:absolute;right:-4px;bottom:-2px;width:150px;height:132px;background:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20120%20110%27%3E%3Cg%20fill=%27%23d4a437%27%20opacity=%27.22%27%3E%3Crect%20x=%2724%27%20y=%2798%27%20width=%2772%27%20height=%2712%27/%3E%3Crect%20x=%2730%27%20y=%2786%27%20width=%2760%27%20height=%2712%27/%3E%3Crect%20x=%2736%27%20y=%2774%27%20width=%2748%27%20height=%2712%27/%3E%3Crect%20x=%2742%27%20y=%2762%27%20width=%2736%27%20height=%2712%27/%3E%3Crect%20x=%2748%27%20y=%2750%27%20width=%2724%27%20height=%2712%27/%3E%3Crect%20x=%2754%27%20y=%2738%27%20width=%2712%27%20height=%2712%27/%3E%3Crect%20x=%2758.5%27%20y=%2722%27%20width=%273%27%20height=%2716%27/%3E%3Ccircle%20cx=%2760%27%20cy=%2720%27%20r=%274%27/%3E%3C/g%3E%3C/svg%3E) no-repeat right bottom/contain;pointer-events:none}
+.top,.ctl,.stat{position:relative;z-index:1}
+h1{font:700 29px/1.1 'Cormorant Garamond','Noto Serif Telugu',Georgia,serif;color:var(--gold2);letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.sub{font-size:12.5px;color:#f1dfc0;opacity:.92;letter-spacing:.04em;margin-top:4px}
+.sar{position:relative;z-index:1;text-align:center;font:600 13px 'Noto Serif Telugu','Cormorant Garamond',serif;color:var(--gold2);letter-spacing:.1em;margin:-10px auto 12px;max-width:760px}.sar:before,.sar:after{content:'✦';margin:0 9px;color:var(--gold);font-size:11px}
+.lang{background:rgba(0,0,0,.28);border:1px solid rgba(212,164,55,.55)}.lang button{color:#f1dfc0}.lang button.on{background:linear-gradient(180deg,#f6dd8e,#d4a437);color:#3a1a0a}
+.ctl select{background:#fffbf0;border:1.5px solid var(--gold);color:#2b1c10;font-weight:600}
+.ctl .sw2{background:rgba(0,0,0,.28);border:1px solid rgba(212,164,55,.55);color:#f6e7c6}.ctl .sw2.on .trk{background:#4cc38a}
+#shr,#spt{background:rgba(0,0,0,.28);border:1.5px solid rgba(212,164,55,.7);color:var(--gold2);font-weight:700}
+.stat{color:#f1dfc0;font-size:12.5px}
+main{padding-bottom:120px}footer{padding-bottom:96px}
+.hd{display:flex;align-items:baseline;gap:10px;margin:12px 2px 12px}.hd h2{margin:0;font:700 28px/1.1 'Cormorant Garamond','Noto Serif Telugu',Georgia,serif;color:var(--head)}.hd .cnt{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.04em;white-space:nowrap}.hd:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);align-self:center}
+.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;padding:0 4px env(safe-area-inset-bottom,0px);display:flex;gap:0;overflow:visible;background:rgba(255,250,238,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--gold);box-shadow:0 -10px 30px -16px rgba(60,30,5,.5);z-index:12}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs{background:rgba(26,20,13,.95)}}
+.tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;border-radius:0;padding:9px 2px 8px;min-height:62px;font:600 11px/1.15 inherit;color:var(--mut)}
+.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:none;border:0;color:var(--head)}.tab.on svg{stroke:var(--sf)}.tab.on:before{content:'';position:absolute;top:0;left:50%;margin-left:-15px;width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{background:none;border:0;color:var(--head)}}
+.chip{border-radius:10px;font-size:13px}.chip.on{background:var(--sf2);border-color:var(--gold);color:var(--head)}
+.card{border:1px solid var(--bd);border-radius:20px;padding:12px 14px 14px;background:var(--card);box-shadow:var(--sh)}
+.card:before{left:0;right:0;top:0;bottom:auto;width:auto;height:4px;background:linear-gradient(90deg,#b8741a,#ecc95f,#b8741a)}.card.kl:before{background:linear-gradient(90deg,#0c5a52,#d4a437,#0c5a52)}
+.pic{height:150px;border-radius:14px;margin:6px 0 12px}.pic.big{height:210px}.pic:after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(242,214,131,.95),inset 0 -50px 40px -34px rgba(40,15,5,.55);pointer-events:none}
+.num{font:700 11px Inter,'Noto Sans Telugu',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sf)}
+.card h3{font:700 22px/1.2 'Cormorant Garamond','Noto Serif Telugu',Georgia,serif;color:var(--head);margin:3px 0 0}
+.card .alt{font-size:14px}.dist{font:700 24px/1 'Cormorant Garamond',Georgia,serif;color:var(--tl)}.dist small{font:500 11px Inter,sans-serif}
+.b{border-radius:8px;padding:5px 9px;font-size:12.5px;border:1px solid rgba(12,90,82,.22)}.b.ok{border-color:rgba(27,122,67,.3)}.b.wn{border-color:rgba(163,93,0,.3)}.b.no{border-color:rgba(163,48,43,.3)}
+.btn{border-radius:13px;letter-spacing:.01em}.btn.p{background:linear-gradient(180deg,#d9a042,#a86a12);color:#fff;box-shadow:0 8px 16px -10px rgba(120,70,10,.9),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 0 rgba(0,0,0,.22)}.btn.s{background:transparent;border:1.5px solid var(--gold);color:var(--head)}.btn.v{border-color:var(--gold)}
+.sheet{background:var(--bg);border-radius:30px 30px 0 0;border-top:3px solid var(--gold)}.sheet h2{font:700 27px/1.2 'Cormorant Garamond','Noto Serif Telugu',Georgia,serif;color:var(--head)}
+.sec{border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh)}.sec h4{font:700 11.5px Inter,'Noto Sans Telugu',sans-serif;letter-spacing:.14em;color:var(--sf)}
+.sum,.pnl,.sup,.note{border-radius:16px}.sum{border-color:var(--gold)}.drow{border-radius:14px;box-shadow:var(--sh)}.dn{background:linear-gradient(180deg,#f6dd8e,#d4a437);color:#3a1a0a}
+.fsh{background:linear-gradient(135deg,#3f0f0f,#6b1d1d);border-bottom:3px solid var(--gold);color:var(--gold2)}.fsh b{font:700 20px 'Cormorant Garamond','Noto Serif Telugu',serif}
+.jst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.jst div{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--sh)}.jst b{display:block;font:700 24px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--head)}.jst small{font-size:11.5px;color:var(--mut);font-weight:600}
+.jh{font:700 24px/1.2 'Cormorant Garamond','Noto Serif Telugu',Georgia,serif;color:var(--head);margin:0 0 6px}.tab{min-width:0}.tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+ <div class="sar" id="sar"></div><div class="top">
+  <div><h1 id="ttl">🔱 Sabarimala Yatra Guide</h1><div class="sub" id="sub"></div></div>
+  <div class="lang"><button id="le" class="on">English</button><button id="lt">తెలుగు</button></div>
+ </div>
+ <div class="ctl">
+  <select id="loc" aria-label="Location"></select>
+  <button id="gps" class="sw2" role="switch" aria-checked="false"><span class="trk"><i></i></span><span id="gpsL">GPS</span></button>
+ </div>
+ <div class="ctl"><button id="shr">Share</button><button id="spt">Support</button></div>
+ <div class="stat" id="stat"></div>
+</header>
+<main>
+ <div class="tabs" id="tabs"></div>
+ <div id="hd" class="hd"></div><div id="sortrow" class="sortrow"></div>
+ <div id="list"></div>
+</main>
+<section id="sup"></section><footer id="foot"></footer>
+<div id="fs" class="fs"></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ---------- DATA (offline dataset; timings are typical – verify locally) ---------- */
+const T=[
+{id:1,s:'TN',d:'Kanchipuram',n:'Kamakshi Amman Temple',te:'కాంచీపురం – కామాక్షి అమ్మవారి ఆలయం',g:'Goddess Kamakshi (Shakti Peetha)',t:'05:30-12:00,16:00-20:30',la:12.8326,ln:79.7054,dr:'T',ph:'L',
+ p:'Municipal/street parking near Gandhi Road. Cars ~₹30–50. Lanes are narrow; park buses & tempo travellers at the bypass side and walk 5–10 min.',
+ b:'One of the three great Shakti shrines (with Madurai and Kashi), where Kamakshi is worshipped in a serene yogic form facing the Sri Chakra. A calm first stop of the yatra.',
+ bt:'శక్తి పీఠాలలో ఒకటైన కాంచీపురం కామాక్షి అమ్మవారు, శ్రీచక్ర రూపంలో పూజలందుకునే మహా శక్తి క్షేత్రం.',
+ tip:'Footwear stand outside (₹5). Friday & festival evenings are crowded. Prasadam stalls near the gate.'},
+{id:2,s:'TN',d:'Vellore',n:'Sripuram Golden Temple (Sri Lakshmi Narayani)',te:'వెల్లూరు – శ్రీపురం స్వర్ణ దేవాలయం',g:'Sri Lakshmi Narayani',t:'08:00-20:00',la:12.8727,ln:79.0884,dr:'T',ph:'S',
+ p:'Large free car/bus parking at Thirumalaikodi complex. Then a long star-shaped walkway (~1.5–2 km) inside; battery vehicles for elders may be available.',
+ b:'A shining temple plated in pure gold, set in a lush star-shaped pathway on a hillside. Goddess Lakshmi Narayani is the presiding deity.',
+ bt:'స్వచ్ఛమైన బంగారు తాపడంతో మెరిసే లక్ష్మీ నారాయణి ఆలయం, నక్షత్ర ఆకారపు మార్గం మధ్యలో ఉంటుంది.',
+ tip:'Phones, bags and cameras must be deposited at the entrance counter. Wear comfortable footwear-free walking clothes; queue is long on weekends. Photography banned.'},
+{id:3,s:'TN',d:'Tiruvannamalai',n:'Arunachaleswarar Temple',te:'తిరువణ్ణామలై – అరుణాచలేశ్వర ఆలయం',g:'Lord Arunachaleswarar (Agni Lingam)',t:'05:00-12:30,15:30-21:30',la:12.2318,ln:79.0677,dr:'T',ph:'L',
+ p:'Paid lots near the East Raja Gopuram and on Girivalam road (cars ₹50–100). Full-moon (Pournami) days bring huge crowds and road closures — park far and walk.',
+ b:'The Agni (fire) Lingam among the Pancha Bhuta temples at the foot of Arunachala hill. Girivalam, the 14 km circumambulation of the hill, is the key ritual.',
+ bt:'పంచభూత లింగాలలో అగ్ని లింగ క్షేత్రం; అరుణాచల కొండ చుట్టూ 14 కి.మీ. గిరివలయం ప్రసిద్ధి.',
+ tip:'Girivalam is barefoot — mala devotees usually skip on a tight schedule. Annadanam often at midday. Avoid Pournami if short on time.'},
+{id:4,s:'TN',d:'Cuddalore',n:'Thillai Nataraja Temple, Chidambaram',te:'చిదంబరం – తిల్లై నటరాజ ఆలయం',g:'Lord Nataraja (Akasha Lingam)',t:'06:00-12:00,17:00-22:00',la:11.3993,ln:79.6937,dr:'T',ph:'L',
+ p:'Parking near the Sannadhi Street / Sivakami Amman side; cars ~₹30–50. Buses use the town bus stand lot and walk.',
+ b:'The Akasha (space) element temple of the Pancha Bhuta shrines, famed for Shiva’s Ananda Tandava and the Chidambara Rahasyam behind the curtain.',
+ bt:'పంచభూత క్షేత్రాలలో ఆకాశ లింగం; శివుని ఆనంద తాండవ క్షేత్రం.',
+ tip:'Men are usually asked to remove shirts at the Chit Sabha. Closing gap is long (12:00–17:00): plan arrival for 6 AM or after 5 PM.'},
+{id:5,s:'TN',d:'Thanjavur',n:'Brihadeeswarar Temple (Big Temple)',te:'తంజావూరు – బృహదీశ్వరాలయం',g:'Lord Brihadeeswarar (Shiva)',t:'06:00-12:30,16:00-20:30',la:10.7828,ln:79.1318,dr:'T',ph:'L',
+ p:'Paid parking opposite the main gate (car ~₹30, bus ~₹100). Easy access, tarred and well signed.',
+ b:'A UNESCO World Heritage Chola masterpiece built by Rajaraja Chola around 1010 CE, with a 66 m granite vimana and a huge monolithic Nandi.',
+ bt:'రాజరాజ చోళుడు నిర్మించిన యునెస్కో వారసత్వ ఆలయం; 66 మీటర్ల విమానం, భారీ నంది ప్రత్యేకం.',
+ tip:'Spacious inner courtyard — good rest spot for elders. Evening lighting is lovely. Stone floors get very hot at noon: carry socks only where permitted.'},
+{id:6,s:'TN',d:'Tiruchirappalli',n:'Sri Ranganathaswamy Temple (Srirangam)',te:'తిరుచిరాపల్లి – శ్రీరంగనాథస్వామి ఆలయం (శ్రీరంగం)',g:'Lord Ranganatha (Vishnu, reclining)',t:'06:00-13:00,15:00-21:00',la:10.8627,ln:78.6931,dr:'T',ph:'L',
+ p:'Paid parking near the Rayagopuram / South Uthira Street; cars ₹30–60. Bus & tempo parking at the Srirangam bus stand side.',
+ b:'First among the 108 Divya Desams and one of the largest functioning temple complexes in the world, on an island between the Kaveri and Kollidam.',
+ bt:'108 దివ్యదేశాలలో ప్రథమం; కావేరి నది మధ్యలోని అతి పెద్ద విష్ణు ఆలయ సముదాయం.',
+ tip:'Huge complex (21 gopurams) — allow 2–3 hours. Special-entry tickets (₹50/₹250) shorten the queue. Rayagopuram climb is optional.'},
+{id:7,s:'TN',d:'Dindigul',n:'Arulmigu Dhandayuthapani Swamy Temple, Palani',te:'పళని – దండాయుధపాణి స్వామి ఆలయం',g:'Lord Murugan (Dhandayuthapani)',t:'06:00-20:30',la:10.4489,ln:77.5200,dr:'T',ph:'L',
+ p:'Paid parking at the foot of the hill (Adivaram / Giri Veethi); cars ₹50–100. Hill climb: 659 steps, or winch (₹20–50) / rope car (₹50) from the base.',
+ b:'One of the six abodes (Arupadaiveedu) of Murugan. The Navapashanam idol was installed by the Siddha Bogar and the Panchamirtham prasadam is world-famous.',
+ bt:'మురుగన్ ఆరుపడైవీడులలో ఒకటి; భోగర్ సిద్ధుడు ప్రతిష్ఠించిన నవపాషాణ విగ్రహం, పంచామృతం ప్రసిద్ధి.',
+ tip:'Phones/cameras are not allowed at the hilltop; use the cloakroom at the winch station. Winch queue can be 1–2 hrs on weekends and Thai Poosam. Tonsure (mottai) counters at the base.'},
+{id:8,s:'TN',d:'Madurai',n:'Meenakshi Amman Temple',te:'మదురై – మీనాక్షి అమ్మన్ ఆలయం',g:'Goddess Meenakshi & Lord Sundareswarar',t:'05:00-12:30,16:00-22:00',la:9.9195,ln:78.1193,dr:'T',ph:'S',
+ p:'Multi-level car park near West Chithirai St / Teppakulam (cars ₹40–60). Buses park at Periyar or Mattuthavani and use auto/cab. Old town lanes are one-way.',
+ b:'A dazzling Pandya–Nayak complex with 14 painted gopurams, a Hall of a Thousand Pillars and the divine wedding of Meenakshi and Sundareswarar at its heart.',
+ bt:'మీనాక్షి–సుందరేశ్వరుల అద్భుత ఆలయం; ఎత్తైన రంగుల గోపురాలు, వేయి స్తంభాల మండపం.',
+ tip:'Strict: phones must be deposited at the gate counter (₹5). Bags are scanned. Evening Palliyarai (night procession ~9 PM) is special. Special darshan ticket ₹50–100.'},
+{id:9,s:'TN',d:'Ramanathapuram',n:'Ramanathaswamy Temple, Rameswaram',te:'రామేశ్వరం – రామనాథస్వామి ఆలయం',g:'Lord Ramanathaswamy (Jyotirlinga)',t:'05:00-13:00,15:00-21:00',la:9.2881,ln:79.3174,dr:'T',ph:'L',
+ p:'Large paid parking near the East Car Street / Agni Theertham beach road (cars ₹50, buses ₹100). Pamban bridge crossing needs patience on weekends.',
+ b:'A Jyotirlinga and Char Dham shrine with the longest temple corridor in India. Pilgrims bathe in the 22 holy Theerthams inside the temple before darshan.',
+ bt:'12 జ్యోతిర్లింగాలలో ఒకటి, చార్‌ధామ్ క్షేత్రం; ఆలయం లోపలి 22 తీర్థాలలో స్నానం ప్రత్యేకత.',
+ tip:'22 Theertham bath: guides ~₹25–50 per person. Do NOT enter the sanctum in wet clothes — change after bathing. Keep valuables in locker (₹5–20).'},
+{id:10,s:'TN',d:'Thoothukudi',n:'Subramanya Swamy Temple, Tiruchendur',te:'తిరుచెందూరు – సుబ్రహ్మణ్యస్వామి ఆలయం',g:'Lord Murugan (Senthilandavar)',t:'05:00-21:00',la:8.4954,ln:78.1203,dr:'T',ph:'L',
+ p:'Large paid parking along the beach road and near the bus stand (cars ₹30–50, buses ₹100). Sea-wind and sand; walk 300–500 m to the main gate.',
+ b:'The only Arupadaiveedu of Murugan on the seashore, where he is said to have vanquished Surapadman. Waves lap the shrine’s outer wall.',
+ bt:'మురుగన్ ఆరుపడైవీడులలో సముద్ర తీరంలో ఉన్న ఏకైక ఆలయం; సూరపద్ముని సంహార స్థలం.',
+ tip:'Sea bath (Kadal Snanam) at Skanda Pushkarani is common. Free annadanam daily. Keep an eye on strong waves with children.'},
+{id:11,s:'TN',d:'Kanyakumari',n:'Bhagavathy Amman Temple & Vivekananda Rock Viewpoint',te:'కన్యాకుమారి – భగవతి అమ్మన్ ఆలయం & వివేకానంద శిల',g:'Goddess Kanyakumari (Devi Bhagavathy)',t:'04:30-12:15,16:00-20:00',la:8.0780,ln:77.5496,dr:'T',ph:'L',
+ p:'Paid parking near the Sunrise Point / Gandhi Mandapam road (cars ₹50, buses ₹100–150). Ferry jetty for Vivekananda Rock is a short walk.',
+ b:'At the very tip of India where three seas meet, the virgin goddess Kanyakumari is worshipped. A ferry runs to Vivekananda Rock and the Thiruvalluvar statue.',
+ bt:'భారత భూభాగపు కొన వద్ద కన్యాకుమారి అమ్మవారు; సముద్రంలో వివేకానంద శిల, తిరువళ్ళువర్ విగ్రహం.',
+ tip:'Men may be asked to remove shirts inside. Ferry tickets (₹20–50) — queue 30–90 min; ferry closes by ~4 PM. Sunrise & sunset points are crowded.'},
+{id:12,s:'KL',d:'Thiruvananthapuram',n:'Sree Padmanabhaswamy Temple',te:'తిరువనంతపురం – శ్రీ పద్మనాభస్వామి ఆలయం',g:'Lord Padmanabha (Vishnu, Anantashayana)',t:'03:30-12:00,17:00-19:20',la:8.4828,ln:76.9437,dr:'K',dx:'Women: saree, set-mundu, or long skirt/dhoti over churidar. Men: mundu/dhoti only, no shirt, no vest. Pants & shorts not allowed — rented mundus available.',ph:'B',
+ p:'Limited car parking near East Fort / Sreekanteswaram; cars ~₹30–50. Buses & tempo travellers use East Fort bus stand or Chalai area and walk ~500 m.',
+ b:'One of the richest Vaishnava temples in the world, with the deity reclining on Anantha. A grand Dravidian–Kerala blend with a 7-storey gopuram.',
+ bt:'108 దివ్యదేశాలలో ఒకటి; అనంతశయన విష్ణు, అపార నిధులతో ప్రసిద్ధి చెందిన ఆలయం.',
+ tip:'Strict: phones, cameras, bags, leather and electronics are banned — use the free cloakroom outside. Non-Hindus not allowed. Arrive early; queue 1–2 hrs on weekends.'},
+{id:13,s:'KL',d:'Thiruvananthapuram',n:'Attukal Bhagavathy Temple',te:'తిరువనంతపురం – ఆట్టుకల్ భగవతి ఆలయం',g:'Goddess Attukal Bhagavathy (Kannaki)',t:'04:30-12:30,16:30-20:30',la:8.4731,ln:76.9506,dr:'K',dx:'Men: mundu/dhoti; shirt removal expected at the sanctum. Women: saree/set-mundu or modest churidar with shawl.',ph:'B',
+ p:'Small lot near the temple; roadside parking on Attukal Temple Rd (cars ~₹30). Extremely congested during Pongala (Feb–Mar).',
+ b:'Called the “Sabarimala of women”, this shrine hosts the Attukal Pongala, recorded by Guinness as the largest gathering of women for a religious event.',
+ bt:'“మహిళల శబరిమల”గా ప్రసిద్ధి; ఆట్టుకల్ పొంగాల ఉత్సవం గిన్నిస్ రికార్డు సాధించింది.',
+ tip:'Phones/cameras not allowed inside; deposit at the counter. Pongala payasam & Thalappoli are offerings. Short queue on weekdays.'},
+{id:14,s:'KL',d:'Kollam',n:'Kulathupuzha Sree Dharma Sastha Temple',te:'కులత్తుపుళ – శ్రీ ధర్మశాస్తా ఆలయం',g:'Bala Sastha (child form of Ayyappa)',t:'05:00-12:00,17:00-20:00',la:8.9009,ln:77.0590,dr:'K',ph:'B',
+ p:'Free/very low-cost parking near the temple on the Kallada river bank; cars & small vans fit, buses may need to halt at the main road.',
+ b:'The first of the five Pancha Sastha temples of Parasurama, enshrining Sastha as a child (Bala Sastha). Kallada river fish are considered sacred.',
+ bt:'పంచ శాస్తా ఆలయాలలో మొదటిది; బాల శాస్తా రూపం, కల్లడ నదిలోని చేపలు పవిత్రం.',
+ tip:'Do not harm the fish in the river — feeding is a traditional offering. Mala devotees often take a bath at the river before darshan. Simple annadanam on festival days.'},
+{id:15,s:'KL',d:'Kollam',n:'Aryankavu Sree Dharma Sastha Temple',te:'ఆర్యంకావు – శ్రీ ధర్మశాస్తా ఆలయం',g:'Kaumara Sastha with Pushkala Devi',t:'05:30-12:00,17:00-20:00',la:8.9998,ln:77.1659,dr:'K',ph:'B',
+ p:'Roadside and small paved parking near the TN–KL border on the Shencottah–Punalur road; cars OK, buses should park on the main road (hilly, narrow turns).',
+ b:'A Pancha Sastha temple on the Tamil Nadu–Kerala border, where Sastha is worshipped as Kaumara (youthful) with Pushkala Devi, in Pandya-influenced Sauraashtra tradition.',
+ bt:'తమిళనాడు–కేరళ సరిహద్దులోని పంచ శాస్తా ఆలయం; పుష్కలా దేవి సమేత కౌమార శాస్తా.',
+ tip:'Border hill road; take care driving at night. Thrikkalyanam (marriage ritual) is celebrated in Dec. Basic food stalls are limited.'},
+{id:16,s:'KL',d:'Pathanamthitta',n:'Achankovil Sree Dharma Sastha Temple',te:'అచ్చన్‌కోవిల్ – శ్రీ ధర్మశాస్తా ఆలయం',g:'Grihastha Sastha with Poorna & Pushkala',t:'05:30-12:00,17:00-20:00',la:9.0917,ln:77.1214,dr:'K',ph:'B',
+ p:'Small parking beside the river road; cars/vans only. Forest road with narrow bends — avoid large buses; park at the main road and take local jeep.',
+ b:'A Pancha Sastha temple on the Achankovil river, where Sastha appears as Grihastha (householder) with consorts Poorna and Pushkala. Known for its snake-bite cure tradition.',
+ bt:'పంచ శాస్తా ఆలయం; పూర్ణా పుష్కలా సహిత గృహస్థ శాస్తా, విషనివారణ వైద్యం ప్రసిద్ధి.',
+ tip:'Forest approach: avoid driving after dark; network is patchy so download directions beforehand. Offerings of oil lamps are common.'},
+{id:17,s:'KL',d:'Pathanamthitta',n:'Pandalam Valiyakoikkal Dharma Sastha Temple',te:'పందళం – వలియకోయిక్కల్ ధర్మశాస్తా ఆలయం',g:'Lord Ayyappa (Dharma Sastha)',t:'05:00-12:00,17:00-20:30',la:9.2342,ln:76.6754,dr:'K',ph:'B',
+ p:'Free parking in the palace grounds and along the Achankovil riverbank; large bus & tempo-traveller space available. Quite spacious even in season.',
+ b:'The royal palace of the Pandalam dynasty that raised the child Manikandan (Ayyappa). Thiruvabharanam (sacred jewels) procession to Sabarimala begins from here.',
+ bt:'అయ్యప్ప బాల్యం గడిచిన పందళం రాజభవనం; తిరువాభరణం ఊరేగింపు ఇక్కడి నుంచే మొదలవుతుంది.',
+ tip:'Free annadanam during the Mandala season. Visit the palace museum and the Thiruvabharanam strongroom (viewing only). Calm stop for rest before Erumeli.'},
+{id:18,s:'KL',d:'Kottayam',n:'Erumeli Sree Dharma Sastha Temple & Vavar Mosque',te:'ఎరుమేలి – ధర్మశాస్తా ఆలయం & వావర్ మసీదు',g:'Lord Ayyappa (Dharma Sastha); Vavar Swami shrine',t:'05:00-12:00,16:00-21:00',la:9.4801,ln:76.8440,dr:'M',ph:'B',
+ p:'Roadside and paid parking along Erumeli–Mundakkayam road; cars ₹50–100, buses ₹150–300 in season. Very crowded Nov–Jan; park outside and walk to Petta Thullal ground.',
+ b:'The start of the traditional forest route (Perur Thodu → Kalaketti → Azhutha → Pamba). Devotees do “Petta Thullal” in colours and visit Ayyappa’s Muslim friend Vavar’s mosque — a symbol of harmony.',
+ bt:'పేట్ట తుళ్ళల్ ప్రారంభ స్థలం; అయ్యప్ప మిత్రుడు వావర్ మసీదు మతసామరస్యానికి ప్రతీక.',
+ tip:'Take a dip at Erumeli’s Perur Thodu before Petta Thullal. Offer pepper/coconut at the Vavar mosque; no shoes inside. Keep cash and ID safe in crowds.'},
+{id:19,s:'KL',d:'Pathanamthitta',n:'Nilakkal & Pamba Base Camp',te:'నిలక్కల్ & పంపా బేస్ క్యాంప్',g:'Gateway to Sabarimala (Nilakkal Mahadeva & Pamba Ganapathy shrines)',t:'00:00-24:00',la:9.3896,ln:77.0124,dr:'M',ph:'O',
+ p:'Nilakkal Base Camp: mandatory parking for all private vehicles in season (cars ₹50–100, buses ₹300–500 per day). Private vehicles are NOT allowed to Pamba — KSRTC shuttle ~₹50–80 one way (~20 km, 45 min). Pamba itself: no parking, bathing ghat only.',
+ b:'Nilakkal is the main base for the Sabarimala season, where vehicles halt and pilgrims take KSRTC chain-service buses to Pamba. From Pamba, the trek to Sannidhanam is about 4.5 km uphill (Swami Ayyappan Road, ~2–3 hrs).',
+ bt:'నిలక్కల్ వద్ద తప్పనిసరి వాహన పార్కింగ్; అక్కడి నుంచి KSRTC బస్సులో పంపా, అక్కడి నుంచి 4.5 కి.మీ. కొండ ఎక్కాలి.',
+ tip:'Trek: Pamba → Ganapathy temple → Neelimala → Appachimedu → Sabaripeedam → Saramkuthi → Sannidhanam. Elders can use dolis (₹5,000+, fixed counter rates). Dry-cleaning clothes/food counters at Nilakkal. Network is weak — screenshot your Virtual-Q.'},
+{id:20,s:'KL',d:'Pathanamthitta',n:'Sabarimala Sree Dharma Sastha Temple (Sannidhanam)',te:'శబరిమల – శ్రీ ధర్మశాస్తా ఆలయం (సన్నిధానం)',g:'Lord Ayyappa (Dharma Sastha)',t:'03:00-13:00,15:00-23:00',la:9.4348,ln:77.0805,dr:'M',ph:'B',
+ p:'No vehicle access beyond Pamba. Park at Nilakkal and take KSRTC to Pamba; then walk (4.5 km) to Sannidhanam. Peak-season (Nov–Jan) restrictions and caps apply daily.',
+ b:'The abode of Lord Ayyappa on the Sabarimala hill, reached by the sacred Pathinettampadi (18 steps), which only devotees carrying the Irumudi Kettu may climb. Makaravilakku (Jan 14) is the biggest festival.',
+ bt:'అయ్యప్ప స్వామి నివాసం శబరిమల; పద్దెనిమిది మెట్లు ఎక్కాలంటే ఇరుముడి కట్టు తప్పనిసరి.',
+ tip:'Virtual-Q booking + original Aadhaar mandatory. Irumudi rule: only Irumudi bearers climb the 18 steps (others use the north gate). Phones are strictly banned inside the sanctum area. Timings change with pooja schedule and season — check official updates.'},
+/* ---- Famous extras (x:1) ---- */
+{id:21,x:1,s:'TN',d:'Tiruvallur',n:'Subramanya Swamy Temple, Thiruttani',te:'తిరుత్తణి – సుబ్రహ్మణ్యస్వామి ఆలయం',g:'Lord Murugan (Thanigai Velan)',t:'06:00-20:30',la:13.1823,ln:79.6123,dr:'T',ph:'L',
+ p:'Parking at the hill base and on the ghat road; cars ₹30–50. 365 steps to the top, or a hill road for vehicles (small fee).',
+ b:'The fifth Arupadaiveedu of Murugan, on a hill near the Andhra border — a very convenient first stop when driving in from Guntur/Nellore side. Famous for Aadi Krithigai and the 365-step climb.',
+ bt:'మురుగన్ ఆరుపడైవీడులలో ఐదవది; 365 మెట్ల కొండ ఆలయం, ఆంధ్ర సరిహద్దుకు దగ్గరలో ఉంది.',
+ tip:'Phones/cameras are restricted at the hilltop. Heavy crowds on Tuesdays, Krithigai days and New Year’s Eve (Padi Utsavam).'},
+{id:22,x:1,s:'TN',d:'Chengalpattu',n:'Shore Temple, Mahabalipuram',te:'మహాబలిపురం – షోర్ టెంపుల్',g:'Lord Shiva & Vishnu shrines (Pallava)',t:'06:00-18:00',la:12.6164,ln:80.1993,dr:'T',ph:'O',
+ p:'Large paid parking near the ticket counter (cars ~₹50, buses ~₹100). Easy access from ECR; weekends get busy.',
+ b:'A UNESCO World Heritage granite temple built by the Pallavas in the 8th century, standing right on the Bay of Bengal. A scenic break on the Chennai–Pondicherry ECR route.',
+ bt:'సముద్ర తీరంలోని పల్లవుల కాలం నాటి యునెస్కో వారసత్వ శిలా ఆలయం.',
+ tip:'ASI monument with entry ticket (~₹40 Indians). Not a regular poojas temple. Visit early morning or evening to avoid heat.'},
+{id:23,x:1,s:'TN',d:'Tiruchirappalli',n:'Samayapuram Mariamman Temple',te:'సమయపురం – మారియమ్మన్ ఆలయం',g:'Goddess Mariamman (Samayapuram)',t:'05:00-13:00,16:00-21:00',la:10.9244,ln:78.7439,dr:'T',ph:'L',
+ p:'Large free/paid parking lots on the Chennai–Trichy highway side; cars ₹20–50, buses ₹100. Quick walk to the gate.',
+ b:'One of the most visited Amman temples in Tamil Nadu, close to the Chennai–Trichy highway. Devotees offer neivedyam, hair offerings and salt/pepper for relief from illness and trouble.',
+ bt:'తమిళనాడులో అత్యంత రద్దీ అమ్మవారి ఆలయాలలో ఒకటి; హైవే పక్కనే ఉంది.',
+ tip:'Tuesdays, Fridays and Sundays are very crowded. Special darshan ticket ₹20–50. Anna-prasadam hall is available at lunch.'},
+{id:24,x:1,s:'TN',d:'Thanjavur',n:'Adi Kumbeswarar Temple, Kumbakonam',te:'కుంభకోణం – ఆది కుంభేశ్వర ఆలయం',g:'Lord Adi Kumbeswarar & Mangalambika',t:'06:00-12:00,16:00-21:00',la:10.9588,ln:79.3779,dr:'T',ph:'L',
+ p:'Paid street parking near the Big Bazaar Street; cars ~₹30. Buses should halt at the bus stand or Mahamaham tank side.',
+ b:'The largest Shiva temple in Kumbakonam, linked to the Amrita Kumbha legend and the grand Mahamaham tank festival held every 12 years.',
+ bt:'కుంభకోణంలోని ప్రసిద్ధ శివాలయం; మహామహం సరస్సు, అమృత కుంభ కథతో ముడిపడి ఉంది.',
+ tip:'Combine with nearby Swamimalai (Murugan) and Airavateswarar (Darasuram). Evening is quieter. Photography is restricted inside.'},
+{id:25,x:1,s:'TN',d:'Madurai',n:'Thiruparankundram Murugan Temple',te:'తిరుపరంకుండ్రం – సుబ్రహ్మణ్యస్వామి ఆలయం',g:'Lord Murugan with Deivayanai',t:'05:30-13:00,16:00-21:00',la:9.8783,ln:78.0714,dr:'T',ph:'L',
+ p:'Paid parking near the Sannadhi Street and hill base; cars ~₹30. About 10 km from Madurai city — easy to combine with Meenakshi Amman.',
+ b:'The first of Murugan’s six abodes and the site of his marriage to Deivayanai. A rock-cut cave temple at the foot of a hill, with fine sculptures.',
+ bt:'మురుగన్ ఆరుపడైవీడులలో మొదటిది; మురుగన్–దేవయాని వివాహ క్షేత్రం, రాతి గుహ ఆలయం.',
+ tip:'Do it right after Madurai Meenakshi if short on time. Weekends and Skanda Sashti days are busy. Keep footwear at the stand (₹5).'},
+{id:26,x:1,s:'TN',d:'Kanyakumari',n:'Thanumalayan Temple, Suchindram',te:'సుచీంద్రం – తాణుమాలయన్ ఆలయం',g:'Thanumalayan (Shiva–Vishnu–Brahma as one)',t:'04:30-11:30,16:30-20:30',la:8.1574,ln:77.4670,dr:'T',ph:'L',
+ p:'Small paid parking near the temple tank; cars ~₹20–40. Only about 12 km from Kanyakumari — a quick add-on stop.',
+ b:'A rare temple where the Trimurti is worshipped together as Thanu–Mal–Ayan. Known for its 134-ft gopuram, musical pillars and a giant Hanuman statue.',
+ bt:'త్రిమూర్తులు ఒకే రూపంలో పూజలందుకునే తాణుమాలయన్ ఆలయం; భారీ హనుమాన్ విగ్రహం ప్రసిద్ధి.',
+ tip:'Men remove shirts inside (mundu/dhoti preferred). Phones/cameras are not allowed inside the sanctum; cloakroom available.'},
+{id:27,x:1,s:'KL',d:'Thrissur',n:'Guruvayur Sri Krishna Temple',te:'గురువాయూరు – శ్రీకృష్ణ ఆలయం',g:'Lord Guruvayurappan (Krishna)',t:'03:00-13:30,16:30-21:15',la:10.5944,ln:76.0397,dr:'K',ph:'B',
+ p:'Multi-level and open paid parking near the East Nada and Sri Krishna College grounds; cars ~₹30–50. Buses/tempos are directed to designated lots 1 km away.',
+ b:'Known as “Bhooloka Vaikuntam”, the most important Krishna temple in Kerala. Devotees offer Tulabharam, milk payasam and the famous Sopana Sangeetham during evenings.',
+ bt:'“భూలోక వైకుంఠం” అని పేరొందిన గురువాయూరు శ్రీకృష్ణ ఆలయం; కేరళలో అత్యంత రద్దీ క్షేత్రం.',
+ tip:'Strict: men must remove shirts and wear mundu; phones and electronics are not allowed inside (free cloakroom). Non-Hindus not allowed. Queue is 1–3 hrs on weekends.'},
+{id:28,x:1,s:'KL',d:'Thrissur',n:'Vadakkunnathan Temple, Thrissur',te:'త్రిస్సూర్ – వడక్కున్నాథన్ ఆలయం',g:'Lord Vadakkunnathan (Shiva)',t:'03:00-10:30,16:00-20:30',la:10.5253,ln:76.2133,dr:'K',ph:'B',
+ p:'Paid parking around Swaraj Round and the Thekkinkadu Maidan; cars ~₹30–50. Congested during Thrissur Pooram.',
+ b:'One of Kerala’s oldest Shiva temples, in a pure Kerala-style complex with kutthambalam and murals. The temple grounds host the world-famous Thrissur Pooram.',
+ bt:'కేరళలోని అతి పురాతన శివాలయాలలో ఒకటి; త్రిస్సూర్ పూరం ఉత్సవ కేంద్రం.',
+ tip:'Men: mundu only. Phones, bags and cameras are not allowed inside; free cloakroom outside. Non-Hindus are not allowed inside.'},
+{id:29,x:1,s:'KL',d:'Ernakulam',n:'Chottanikkara Bhagavathy Temple',te:'చొట్టానిక్కర – భగవతి ఆలయం',g:'Goddess Bhagavathy (Raja Rajeswari)',t:'04:00-12:00,16:00-20:00',la:9.9446,ln:76.3954,dr:'K',ph:'B',
+ p:'Paid parking beside the temple and on Chottanikkara–Kochi road; cars ~₹30–50. Congested on Fridays and Navaratri.',
+ b:'One of Kerala’s most visited Bhagavathy temples, where the goddess is worshipped as Saraswati (morning), Lakshmi (noon) and Durga (evening).',
+ bt:'కేరళలోని ప్రసిద్ధ భగవతి ఆలయం; ఉదయం సరస్వతి, మధ్యాహ్నం లక్ష్మి, సాయంత్రం దుర్గా రూపాలలో పూజలు.',
+ tip:'Men: mundu, no shirt. Phones/cameras not allowed inside. About 20 km from Kochi — a good day-break near Erumeli route.'},
+{id:30,x:1,s:'KL',d:'Kottayam',n:'Vaikom Mahadeva Temple',te:'వైకం – మహాదేవ ఆలయం',g:'Lord Vaikathappan (Shiva)',t:'04:00-12:00,17:00-20:30',la:9.7472,ln:76.3965,dr:'K',ph:'B',
+ p:'Free/paid parking near the temple compound and the Vaikom boat jetty; cars ~₹20–40. Spacious enough for buses outside peak days.',
+ b:'A very ancient Shiva temple, said to be one of Kerala’s greatest Shaiva centres. Famous for the free annadanam (Prathal) and the Vaikom Ashtami festival.',
+ bt:'ప్రసిద్ధ వైకం మహాదేవ ఆలయం; ప్రతి రోజు అన్నదానం, వైకత్తష్టమి ఉత్సవం విశేషం.',
+ tip:'Free meal (Prathal) is served around noon — queue early. Men: mundu, no shirt. Phones are not allowed inside the sanctum area.'},
+{id:31,x:1,s:'KL',d:'Kottayam',n:'Ettumanoor Mahadeva Temple',te:'ఏట్టుమానూర్ – మహాదేవ ఆలయం',g:'Lord Ettumanoorappan (Shiva)',t:'04:00-12:00,17:00-20:00',la:9.6670,ln:76.5620,dr:'K',ph:'B',
+ p:'Paid and free parking near the temple lanes and the Ettumanoor bus stand; cars ~₹30. A short drive from Kottayam on the way to Erumeli.',
+ b:'A major Shiva temple with remarkable Kerala murals and seven-and-a-half golden elephant statues, offered by the Travancore king. Lies on the road toward Erumeli.',
+ bt:'ఏట్టుమానూర్ మహాదేవ ఆలయం; కేరళ కుడ్య చిత్రాలు, బంగారు ఏనుగుల విగ్రహాలకు ప్రసిద్ధి.',
+ tip:'Men: mundu/dhoti, no shirt. Phones not allowed in the sanctum. Easy stop between Alappuzha and Erumeli.'},
+{id:32,x:1,s:'KL',d:'Alappuzha',n:'Ambalappuzha Sri Krishna Temple',te:'అంబలపుజ – శ్రీకృష్ణ ఆలయం',g:'Lord Parthasarathy (Krishna)',t:'04:00-12:00,17:00-20:00',la:9.3836,ln:76.3680,dr:'K',ph:'B',
+ p:'Free and paid parking near the temple and on NH 66 side; cars ~₹20–40. Spacious in non-festival days.',
+ b:'A renowned Krishna temple where the sweet Ambalappuzha Palpayasam (milk payasam) is the famous offering. Also associated with the Vilwamangalam legend and Kerala’s Velakali and Chakyar Koothu.',
+ bt:'అంబలపుజ శ్రీకృష్ణ ఆలయం; పాలపాయసం ప్రసాదానికి ప్రసిద్ధి.',
+ tip:'Book the palpayasam offering at the counter. Men: mundu, no shirt. Phones not allowed in the sanctum.'}
+];
+
+/* ---------- STRINGS ---------- */
+const L={en:{planT:'Trip Planner',pfrom:'From',pto:'To',pw:'Show temples within this range of the direct line',choose:'Choose…',places:'Places',temples:'Temples',pdirect:'Direct distance',pvia:'Via temples below',pn:'Temples on the way',pnone:'No temples near this route — try a wider range.',pchoose:'Choose a start and a destination to see the temples in between.',sfrom:'From start',sto:'To destination',pnote:'Temples within the chosen range of the straight line between your two points, in travel order. Road distance is an estimate (straight-line × 1.3); real roads and detours differ.',pmaps:'🗺 Open trip in Google Maps',mapt:'Route Line',idn:'How to recognise it',here:'You are here',nst:'Nearest stop',prv:'Previous',nxt:'Next',fy:'From you',fp:'From previous stop',tonx:'To next stop',rd:'by road',noGps:'Turn on GPS to see your position on the line.',tapi:'Tap a stop for distance and info. Distances are straight-line; road estimate is approximate.',ttl:'Sabarimala Yatra Guide',sub:'Offline guide · Kaza/Guntur → Sabarimala',all:'All',bonus:'Famous Extras',tn:'Tamil Nadu',kl:'Kerala',open:'Open Now',vis:'Visited',ess:'Essentials',dir:'🧭 Directions',det:'Details',op:'Open now',mid:'Midday closed',cl:'Closed',route:'Route order',near:'Nearest first',sort:'Sort:',km:'km',kmn:'straight-line',noloc:'Showing route order. Tap GPS or choose a starting point.',locOk:'Distances from',gpsFail:'GPS unavailable — pick a starting point.',empty:'Nothing here yet.',mark:'Mark as Visited',marked:'✓ Visited',deity:'Main deity',tim:'Darshan timings',morn:'Morning',eve:'Evening',allday:'All day',park:'Parking',brief:'About / Sthala Puranam',tips:'Ayyappa Mala tips',notes:'My trip notes',npl:'Write notes for this stop…',foot:'Timings, fees and rules are typical estimates and change with season and pooja schedule — always confirm on site or officially. Works offline after first load.',dc:{K:'Men: Mundu/Dhoti only, no shirt',T:'Modest dress code',M:'Mala dress · bare feet'},dcl:'Dress code',ph:{L:'Phone deposit at gate (₹5)',S:'STRICT phone & bag deposit',B:'Phones banned inside',O:'Phones OK at base'},phl:'Phone rule',startFrom:'Start point',myloc:'My GPS location',visited:'Visited',vq:'Official Virtual-Q',vqn:'Virtual-Q booking and ORIGINAL photo ID (Aadhaar) are mandatory for Sabarimala darshan.',open_site:'Open sabarimalaonline.org',em:'Emergency contacts',chk:'Irumudi & Travel Checklist',offline:'Tip: open the app once on Wi-Fi so it is cached; directions open in Google Maps.'},
+te:{planT:'ప్రయాణ ప్రణాళిక',pfrom:'ఎక్కడి నుంచి',pto:'ఎక్కడికి',pw:'మార్గానికి దగ్గరగా ఉన్న క్షేత్రాలు',choose:'ఎంచుకోండి…',places:'ప్రదేశాలు',temples:'క్షేత్రాలు',pdirect:'నేరుగా దూరం',pvia:'క్షేత్రాల మీదుగా',pn:'మార్గంలో క్షేత్రాలు',pnone:'ఈ మార్గంలో దగ్గరలో క్షేత్రాలు లేవు — పరిధి పెంచండి.',pchoose:'మధ్యలోని క్షేత్రాలు చూడటానికి ప్రారంభ స్థలం, గమ్యం ఎంచుకోండి.',sfrom:'ప్రారంభం నుంచి',sto:'గమ్యానికి',pnote:'మీరు ఎంచుకున్న రెండు స్థలాల మధ్య సరళ రేఖకు దగ్గరగా ఉన్న క్షేత్రాలు, ప్రయాణ క్రమంలో. రోడ్డు దూరం సుమారు అంచనా (సరళ దూరం × 1.3).',pmaps:'🗺 Google Maps లో తెరవండి',mapt:'మార్గ రేఖ',idn:'ఎలా గుర్తించాలి',here:'మీరు ఇక్కడ ఉన్నారు',nst:'దగ్గరి క్షేత్రం',prv:'ముందు',nxt:'తర్వాత',fy:'మీ నుంచి',fp:'ముందటి క్షేత్రం నుంచి',tonx:'తర్వాతి క్షేత్రానికి',rd:'రోడ్డు ద్వారా',noGps:'లైన్‌పై మీ స్థానం చూడటానికి GPS ఆన్ చేయండి.',tapi:'దూరం, వివరాల కోసం క్షేత్రాన్ని నొక్కండి. దూరాలు సరళ రేఖలో; రోడ్డు దూరం సుమారు.',ttl:'శబరిమల యాత్ర గైడ్',sub:'ఆఫ్‌లైన్ గైడ్ · కాజా/గుంటూరు → శబరిమల',all:'అన్నీ',bonus:'ఇతర ప్రసిద్ధ',tn:'తమిళనాడు',kl:'కేరళ',open:'ఇప్పుడు తెరిచి',vis:'చూసినవి',ess:'అవసరాలు',dir:'🧭 దారి',det:'వివరాలు',op:'తెరిచి ఉంది',mid:'మధ్యాహ్నం మూసివేత',cl:'మూసివేశారు',route:'యాత్ర క్రమం',near:'దగ్గరివి ముందు',sort:'క్రమం:',km:'కి.మీ.',kmn:'సరళ రేఖ',noloc:'యాత్ర క్రమంలో చూపిస్తున్నాం. GPS నొక్కండి లేదా ప్రారంభ స్థలం ఎంచుకోండి.',locOk:'దూరాలు ఇక్కడి నుంచి:',gpsFail:'GPS అందుబాటులో లేదు — ప్రారంభ స్థలం ఎంచుకోండి.',empty:'ఇంకా ఏమీ లేదు.',mark:'చూసినట్లు గుర్తించండి',marked:'✓ చూశారు',deity:'ప్రధాన దైవం',tim:'దర్శన సమయాలు',morn:'ఉదయం',eve:'సాయంత్రం',allday:'రోజంతా',park:'పార్కింగ్',brief:'క్షేత్ర విశేషం / స్థల పురాణం',tips:'అయ్యప్ప మాల భక్తులకు సూచనలు',notes:'నా యాత్ర నోట్స్',npl:'ఈ క్షేత్రం గురించి నోట్స్ రాయండి…',foot:'సమయాలు, ఫీజులు, నియమాలు సుమారు అంచనాలు; సీజన్‌ను బట్టి మారవచ్చు — అక్కడ లేదా అధికారికంగా నిర్ధారించుకోండి. మొదటిసారి లోడ్ అయ్యాక ఆఫ్‌లైన్‌లో పనిచేస్తుంది.',dc:{K:'పురుషులు: ముండు/ధోతి మాత్రమే, షర్ట్ వద్దు',T:'సంప్రదాయ వస్త్రధారణ',M:'మాల వస్త్రాలు · చెప్పులు లేకుండా'},dcl:'వస్త్రధారణ',ph:{L:'గేటు వద్ద ఫోన్ డిపాజిట్ (₹5)',S:'కఠినం: ఫోన్, బ్యాగ్ డిపాజిట్',B:'లోపల ఫోన్లు నిషేధం',O:'బేస్ వద్ద ఫోన్ అనుమతి'},phl:'ఫోన్ నియమం',startFrom:'ప్రారంభ స్థలం',myloc:'నా GPS స్థానం',visited:'చూసినవి',vq:'అధికారిక వర్చువల్-క్యూ',vqn:'శబరిమల దర్శనానికి వర్చువల్-క్యూ బుకింగ్ మరియు అసలు ఫోటో ID (ఆధార్) తప్పనిసరి.',open_site:'sabarimalaonline.org తెరవండి',em:'అత్యవసర నంబర్లు',chk:'ఇరుముడి & ప్రయాణ చెక్‌లిస్ట్',offline:'సూచన: Wi-Fi లో ఒకసారి తెరవండి; దారి Google Maps లో తెరుచుకుంటుంది.'}};
+const DX={T:{en:'Wear modest traditional clothes (no shorts/sleeveless). Men may be asked to remove shirts at inner sanctums. Mala devotees in black/blue are always welcome.',te:'సంప్రదాయ వస్త్రాలు ధరించండి (షార్ట్స్/స్లీవ్‌లెస్ వద్దు). గర్భగుడి వద్ద పురుషులు షర్ట్ తీయమని అడగవచ్చు.'},
+K:{en:'Men: mundu/dhoti only, no shirt. Women: saree / set-mundu / long skirt-blouse. Shorts, jeans, leggings not allowed.',te:'పురుషులు: ముండు/ధోతి మాత్రమే, షర్ట్ వద్దు. మహిళలు: చీర / సెట్-ముండు.'},
+M:{en:'Black/blue/saffron mala dress, bare feet, rudraksha/tulasi mala. Cover upper body modestly.',te:'నలుపు/నీలం/కాషాయ మాల వస్త్రాలు, చెప్పులు లేకుండా, మాల ధరించండి.'}};
+const EMER=[['112','Emergency (All-in-one)','అత్యవసర సేవలు'],['108','Ambulance','అంబులెన్స్'],['100','Police','పోలీస్'],['1077','Disaster / District control room','విపత్తు నిర్వహణ'],['04735 202014','Sabarimala Police Control (Sannidhanam)','శబరిమల పోలీస్ కంట్రోల్'],['04735 203232','Pamba / Sabarimala Devaswom helpdesk','దేవస్వం సహాయ కేంద్రం'],['0471 2300 7600','Kerala Forest helpline (approx.)','కేరళ అటవీ శాఖ'],['1800 425 1111','Kerala tourist helpline (approx.)','పర్యాటక సహాయం']];
+const CHK=['Irumudi (kettunira) — ghee coconut, rice, pooja items','Original Aadhaar + 2 photocopies','Sabarimala Virtual-Q printout / screenshot','Mala, black/blue dress sets, towel','Cash in small notes (₹10/20/50/100)','Phone charger / power bank','Torch + spare batteries','Medicines & prescription, ORS, bandages','Water bottle, dry snacks','Rain cover / light sheet','Vehicle RC, insurance, FASTag balance','Pen + notebook for trip notes'];
+const LOCS=[['Guntur / Kaza',16.3067,80.4365],['Chennai',13.0827,80.2707],['Madurai',9.9252,78.1198],['Trivandrum',8.5241,76.9366],['Erumeli',9.4780,76.8470]];
+
+/* ---------- STATE ---------- */
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={lang:ls.get('sy_lang','te'),tab:'all',sort:'route',pos:null,label:'',vis:ls.get('sy_v',{}),notes:ls.get('sy_n',{}),chk:ls.get('sy_c',{})};
+const $=id=>document.getElementById(id);
+const t=k=>L[S.lang][k];
+
+/* ---------- HELPERS ---------- */
+function hav(a,b,c,d){const r=Math.PI/180,R=6371,x=(c-a)*r,y=(d-b)*r;const h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function nowIST(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return (+p.find(x=>x.type==='hour').value%24)*60+ +p.find(x=>x.type==='minute').value}
+function rng(s){return s.split(',').map(r=>r.split('-').map(x=>{const[a,b]=x.split(':');return +a*60+ +b}))}
+function status(tm){const n=nowIST(),r=rng(tm);if(r.some(([a,b])=>n>=a&&n<b))return'open';if(n>r[0][0]&&n<r[r.length-1][1])return'mid';return'closed'}
+function fmt(m){m%=1440;let h=Math.floor(m/60),mi=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mi).padStart(2,'0')+' '+ap}
+function fmtT(tm){if(tm==='00:00-24:00')return t('allday');return rng(tm).map(([a,b])=>fmt(a)+' – '+fmt(b)).join('  ·  ')}
+const nm=x=>S.lang==='te'?x.te:x.n;
+const alt=x=>S.lang==='te'?x.n:x.te;
+function dist(x){return S.pos?hav(S.pos[0],S.pos[1],x.la,x.ln):null}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const dirUrl=x=>`https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.ln}`;
+
+/* ---------- RENDER ---------- */
+function badges(x){const st=status(x.t),sc={open:'ok',mid:'wn',closed:'no'}[st],sl={open:t('op'),mid:t('mid'),closed:t('cl')}[st];
+ return `<span class="b ${sc}">● ${sl}</span><span class="b ${x.dr==='K'?'wn':''}">👕 ${t('dc')[x.dr]}</span><span class="b ${x.ph==='S'||x.ph==='B'?'no':x.ph==='O'?'ok':'wn'}">📵 ${t('ph')[x.ph]}</span>`}
+function list(){
+ let a=T.map(x=>({...x,dk:dist(x)}));
+ const tb=S.tab;
+ if(tb==='tn')a=a.filter(x=>x.s==='TN');else if(tb==='kl')a=a.filter(x=>x.s==='KL');else if(tb==='bonus')a=a.filter(x=>x.x);else if(tb==='open')a=a.filter(x=>status(x.t)==='open');else if(tb==='vis')a=a.filter(x=>S.vis[x.id]);
+ if(S.sort==='near'&&S.pos)a.sort((p,q)=>p.dk-q.dk);
+ $('list').innerHTML=a.length?a.map(x=>`<article class="card ${x.s==='KL'?'kl':''} ${S.vis[x.id]?'vis':''}">${pic(x)}
+  <div class="row"><div><div class="num">${x.x?'★ ':''}#${x.id} · ${x.s==='TN'?t('tn'):t('kl')} · ${esc(dN(x))}</div><h3>${esc(nm(x))}</h3><div class="alt">${esc(alt(x))}</div></div>
+  ${x.dk!=null?`<div class="dist">${Math.round(x.dk)} ${t('km')}<small>${t('fy')}</small></div>`:''}</div>
+  <div class="badges">${badges(x)}</div>
+  <div class="meta">🕐 ${fmtT(x.t)}</div>
+  <div class="acts"><a class="btn p" href="${dirUrl(x)}" target="_blank" rel="noopener">${t('dir')}</a><button class="btn s" data-d="${x.id}">${t('det')}</button><button class="btn v ${S.vis[x.id]?'on':''}" data-v="${x.id}" aria-label="${t('mark')}">${S.vis[x.id]?'✓':'☐'}</button></div>
+ </article>`).join(''):`<div class="empty">${t('empty')}</div>`;
+}
+function tabs(){
+ const c={all:T.length,tn:T.filter(x=>x.s==='TN').length,kl:T.filter(x=>x.s==='KL').length,bonus:T.filter(x=>x.x).length,open:T.filter(x=>status(x.t)==='open').length,vis:Object.values(S.vis).filter(Boolean).length};
+ const defs=[['all',`${t('all')} (${c.all})`],['tn',`${t('tn')} (${c.tn})`],['kl',`${t('kl')} (${c.kl})`],['map','🗺 '+t('mapt')],['plan','🧭 '+t('planT')]];
+ $('tabs').innerHTML=defs.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('');
+}
+function sortrow(){
+ $('sortrow').innerHTML=['ess','map','plan','trip'].includes(S.tab)?'':`<span>${t('sort')}</span><button class="chip ${S.sort==='route'?'on':''}" data-s="route">${t('route')}</button><button class="chip ${S.sort==='near'?'on':''}" data-s="near" ${S.pos?'':'disabled style="opacity:.5"'}>${t('near')}</button>`;
+}
+function locSel(){
+ $('loc').innerHTML=`<option value="">${t('startFrom')}…</option>`+(S.label==='gps'?`<option value="gps" selected>${t('myloc')}</option>`:'')+LOCS.map((l,i)=>`<option value="${i}" ${S.label===String(i)?'selected':''}>${l[0]}</option>`).join('');
+}
+function essentials(){
+ $('list').innerHTML=`<div class="note">⚠️ ${t('vqn')}</div>
+ <a class="btn p" href="https://sabarimalaonline.org" target="_blank" rel="noopener" style="margin-bottom:6px">🌐 ${t('open_site')}</a>
+ <h5>${t('em')}</h5>${EMER.map(e=>`<a class="em" href="tel:${e[0].replace(/\s/g,'')}"><span>${S.lang==='te'?e[2]:e[1]}</span><b>${e[0]}</b></a>`).join('')}
+ <h5>${t('chk')}</h5><div class="sec" style="margin:0">${CHK.map((c,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${S.chk[i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
+ <p class="meta" style="margin-top:12px">${t('offline')}</p>`;
+}
+function stat(){$('stat').textContent=S.pos?`${t('locOk')} ${S.label==='gps'?t('myloc'):LOCS[+S.label][0]}`:t('noloc')}
+function ui(){
+ document.documentElement.lang=S.lang==='te'?'te':'en';
+ $('ttl').textContent=t('ttl');$('sar').textContent=t('sar');$('sub').textContent=t('sub');$('foot').textContent=t('foot');support();gpsUi();
+ $('le').classList.toggle('on',S.lang==='en');$('lt').classList.toggle('on',S.lang==='te');
+ locSel();stat();tabs();sortrow();paint();
+}
+function sheet(id){
+ const x=T.find(y=>y.id===id),v=!!S.vis[id],te=S.lang==='te';
+ const rs=rng(x.t),tim=x.t==='00:00-24:00'?t('allday'):rs.map(([a,b],i)=>`${i?t('eve'):t('morn')}: ${fmt(a)} – ${fmt(b)}`).join('<br>');
+ const d=dist(x);
+ $('sheet').innerHTML=`<button class="x" data-x aria-label="Close">✕</button>
+ ${pic(x,1)}<div class="num">${x.x?'★ ':''}#${x.id} · ${x.s==='TN'?t('tn'):t('kl')} · ${esc(dN(x))}</div><h2>${esc(nm(x))}</h2><div class="alt meta">${esc(alt(x))}</div>
+ <div class="badges">${badges(x)}</div>${d!=null?`<div class="meta">📍 ${Math.round(d)} ${t('km')}</div>`:''}
+ <div class="sec"><h4>${t('idn')}</h4><p>${esc((te&&TE[x.id]&&TE[x.id].i)||IDN[x.id]||'')}</p></div><div class="sec"><h4>${t('deity')}</h4><p>${esc((te&&TE[x.id]&&TE[x.id].g)||x.g)}</p></div>
+ <div class="sec"><h4>${t('tim')}</h4><p>${tim}</p></div>
+ <div class="sec"><h4>${t('dcl')}</h4><p>${esc((te&&TE[x.id]&&TE[x.id].dx)||(te?DX[x.dr].te:(x.dx||DX[x.dr].en)))}</p></div>
+ <div class="sec"><h4>${t('phl')}</h4><p>${t('ph')[x.ph]}</p></div>
+ <div class="sec"><h4>${t('park')}</h4><p>${esc((te&&TE[x.id]&&TE[x.id].p)||x.p)}</p></div>
+ <div class="sec"><h4>${t('brief')}</h4><p>${esc(te?x.bt:x.b)}</p></div>
+ <div class="sec"><h4>${t('tips')}</h4><p>${esc((te&&TE[x.id]&&TE[x.id].tip)||x.tip)}</p></div>
+ <div class="sec"><h4>${t('notes')}</h4><textarea id="nt" placeholder="${t('npl')}">${esc(S.notes[id]||'')}</textarea></div>
+ <div class="acts" style="margin-top:14px"><a class="btn p" href="${dirUrl(x)}" target="_blank" rel="noopener">${t('dir')}</a><button class="btn s" data-v="${id}" id="mk">${v?t('marked'):t('mark')}</button></div>`;
+ $('ov').classList.add('show');
+ $('nt').oninput=e=>{S.notes[id]=e.target.value;ls.set('sy_n',S.notes)};
+}
+
+/* ---------- EVENTS ---------- */
+function toggleV(id){S.vis[id]=!S.vis[id];ls.set('sy_v',S.vis);tabs();['ess','map','plan','trip'].includes(S.tab)||list();const m=$('mk');if(m&&$('ov').classList.contains('show'))m.textContent=S.vis[id]?t('marked'):t('mark')}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-d],[data-v],[data-t],[data-s],[data-x]');if(!g)return;
+ if(g.dataset.d)sheet(+g.dataset.d);
+ else if(g.dataset.v)toggleV(+g.dataset.v);
+ else if(g.dataset.t){S.tab=g.dataset.t;tabs();sortrow();paint();scrollTo({top:0})}
+ else if(g.dataset.s){S.sort=g.dataset.s;sortrow();list()}
+ else if('x' in g.dataset)$('ov').classList.remove('show');
+});
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').classList.remove('show')});
+document.addEventListener('change',e=>{if(e.target.dataset.c!==undefined){S.chk[e.target.dataset.c]=e.target.checked;ls.set('sy_c',S.chk)}});
+$('le').onclick=()=>{S.lang='en';ls.set('sy_lang','en');ui()};
+$('lt').onclick=()=>{S.lang='te';ls.set('sy_lang','te');ui()};
+$('loc').onchange=e=>{const v=e.target.value;if(v===''){S.pos=null;S.label='';S.sort='route'}else if(v==='gps'){}else{const l=LOCS[+v];S.pos=[l[1],l[2]];S.label=v;S.sort='near'}ui()};
+$('gps').onclick=()=>{
+ if(!navigator.geolocation){alert(t('gpsFail'));return}
+ navigator.geolocation.getCurrentPosition(p=>{S.pos=[p.coords.latitude,p.coords.longitude];S.label='gps';S.sort='near';ui()},()=>{$('stat').textContent=t('gpsFail')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+};
+setInterval(()=>{if(!['ess','map','plan','trip'].includes(S.tab)&&!$('ov').classList.contains('show')){tabs();list()}},60000);
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+/* ---- identification art ---- */
+const IDN={1:'Ornate gopuram near Gandhi Road with a golden vimana over the sanctum and a sacred tank beside it.',2:'The whole temple glitters in gold, set inside a star-shaped garden walkway.',3:'Giant gopurams (Raja Gopuram ~217 ft) at the foot of Arunachala hill.',4:'Four tall gopurams around a huge complex; golden-roofed Chit Sabha at its heart.',5:'One very tall granite vimana (~66 m) with a huge monolithic Nandi in front.',6:'Enormous complex with 21 gopurams; the Rajagopuram is among Asia’s tallest temple towers.',7:'Hilltop shrine with a golden vimana; winch and rope-car stations at the base.',8:'Four colourful tall gopurams in Madurai old town; Golden Lotus tank inside.',9:'Endless pillared corridors and the sea-facing Agni Theertham beach.',10:'Seashore temple with a tall tiered gopuram facing the waves.',11:'Small seaside temple at India’s southern tip; Vivekananda Rock and Thiruvalluvar statue seen offshore.',12:'Seven-storey gopuram in East Fort; reclining Vishnu inside; sculpted stone corridors.',13:'Colourful sculpted gopuram and bustling grounds near Attukal junction.',14:'Peaceful forest-side shrine on the Kallada river with fish swarming at the ghat.',15:'Small hill-border shrine on the Shencottah road, surrounded by forest.',16:'Quiet river-side shrine in forest on the Achankovil bank.',17:'Palace complex on the Achankovil riverbank with a simple Kerala-style Sastha shrine.',18:'The Ayyappa temple with the white Vavar Mosque close by — a harmony pair near the Petta ground.',19:'Large vehicle base camp at Nilakkal; Pamba river and Ganapathi shrine at the trek start.',20:'The 18 golden-covered holy steps climbing to a golden-roofed sanctum on the hill.',21:'Hill temple with 365 steps and a vehicle road to a Murugan shrine on a rocky hillock.',22:'Two small pointed granite Pallava shrines right on the Bay of Bengal shore.',23:'Bright red-and-gold temple complex beside the Trichy highway with a tall gopuram.',24:'Big temple with a tall gopuram, Mahamaham tank a short walk away.',25:'Rock-cut hill temple with Thiruparankundram hill rising behind it.',26:'Tall 134-ft gopuram, musical pillars and a giant Hanuman statue inside.',27:'Kerala-style temple with a tall golden flagstaff and large lamp pillar; sloping roofs, no gopuram.',28:'Walled Kerala-style temple on a raised mound in the Swaraj Round, with four big gateways.',29:'Kerala-style temple complex with a sacred pond and a tall flagstaff.',30:'Large Kerala-style Shiva temple with wide courtyards and a tall gateway.',31:'Kerala murals, old wooden roofs and golden elephant statues.',32:'Copper-roofed sanctum with a long front hall; palpayasam counter near the entrance.'};
+const KIND={1:'g',2:'gold',3:'gh',4:'g',5:'vim',6:'g',7:'hill',8:'g',9:'g',10:'coast',11:'coast',12:'g',13:'ker',14:'forest',15:'forest',16:'forest',17:'ker',18:'harm',19:'forest',20:'steps',21:'hill',22:'coast',23:'g',24:'g',25:'hill',26:'g',27:'ker',28:'ker',29:'ker',30:'ker',31:'ker',32:'ker'};
+function tiers(cx,n,w0,h,f,by){by=by||92;let o='';for(let i=0;i<n;i++){const w=w0-i*(w0*0.62/n),y=by-(i+1)*h;o+=`<rect x='${cx-w/2}' y='${y}' width='${w}' height='${h-1}' rx='1' fill='${f}'/><rect x='${cx-w/2+3}' y='${y+3}' width='${Math.max(w-6,2)}' height='2' fill='#fff' opacity='.35'/>`}const ty=by-n*h;return o+`<rect x='${cx-.7}' y='${ty-12}' width='1.4' height='9' fill='#f6b73c'/><circle cx='${cx}' cy='${ty-3}' r='3' fill='#f6b73c'/>`}
+function art(k,s,id){const kl=s==='KL',a=kl?'#cdeeea':'#ffe3b3',b=kl?'#f4fbf9':'#fff8e8',st=kl?'#0f6b6b':'#c9710a',st2=kl?'#3a9a95':'#e8890c',gid='g'+id;
+ let o=`<svg viewBox='0 0 200 110' preserveAspectRatio='xMidYMid slice' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='${gid}' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='200' height='110' fill='url(#${gid})'/><circle cx='170' cy='24' r='10' fill='#f6b73c' opacity='.85'/>`;
+ const gr=`<rect y='92' width='200' height='18' fill='${kl?'#8fbf9f':'#d9b36c'}'/>`,door=`<rect x='92' y='78' width='16' height='14' rx='7' fill='#3b2a14'/>`;
+ const ker=(tx,sc)=>`<g transform='translate(${tx} ${92-92*sc}) scale(${sc})'><rect x='62' y='70' width='76' height='22' fill='${st2}'/><polygon points='54,72 100,50 146,72' fill='#b5651d'/><polygon points='72,54 100,34 128,54' fill='#9c5314'/><circle cx='100' cy='31' r='3' fill='#f6b73c'/><rect x='93' y='78' width='14' height='14' rx='7' fill='#3b2a14'/></g>`;
+ if(k==='g')o+=gr+tiers(100,6,80,13,st)+door;
+ else if(k==='gh')o+=`<polygon points='0,92 50,36 110,92' fill='#9bb78e' opacity='.7'/><polygon points='80,92 140,46 200,92' fill='#86a37a' opacity='.7'/>`+gr+tiers(100,5,70,13,st)+door;
+ else if(k==='vim')o+=gr+tiers(100,9,64,8.5,st)+`<ellipse cx='58' cy='88' rx='9' ry='5' fill='#6b5a48'/>`;
+ else if(k==='gold')o+=gr+`<ellipse cx='100' cy='94' rx='90' ry='8' fill='none' stroke='#e6b422' stroke-width='2' stroke-dasharray='4 3'/>`+tiers(100,5,70,13,'#e6b422')+`<rect x='92' y='78' width='16' height='14' rx='7' fill='#7a5a08'/>`;
+ else if(k==='hill')o+=`<polygon points='-10,92 100,30 210,92' fill='#9bb78e'/>`+gr+`<polyline points='100,92 66,80 108,70 76,58 104,50' fill='none' stroke='#fff' stroke-width='2' stroke-dasharray='5 3'/>`+tiers(100,3,26,6,st,38);
+ else if(k==='coast')o+=`<rect y='88' width='200' height='22' fill='#7fc1d8'/><path d='M0 96 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0' fill='none' stroke='#fff' stroke-width='2'/><rect x='20' y='84' width='160' height='6' fill='#d9b36c'/>`+tiers(100,5,56,12,st,84);
+ else if(k==='ker')o+=gr+ker(0,1)+`<rect x='165' y='58' width='3' height='34' fill='#8a6a2a'/><circle cx='166.5' cy='56' r='4' fill='#f6b73c'/>`;
+ else if(k==='forest'){let t2='';[12,40,160,188].forEach((x,i)=>{t2+=`<polygon points='${x-14},92 ${x},${52-i%2*8} ${x+14},92' fill='#2f7a4f'/><polygon points='${x-10},78 ${x},${40-i%2*8} ${x+10},78' fill='#3c9363' opacity='.9'/>`});o+=gr+t2+ker(30,.7)+`<polygon points='86,110 114,110 106,92 94,92' fill='#7d7f84'/>`}
+ else if(k==='harm')o+=gr+ker(-15,.75)+`<path d='M130 92 v-24 a18 18 0 0 1 36 0 v24z' fill='#f4f1e8' stroke='#9aa'/><rect x='146' y='40' width='4' height='10' fill='#f4f1e8'/><circle cx='148' cy='38' r='5' fill='#2a8f4a'/><circle cx='150' cy='37' r='4.2' fill='${b}'/><rect x='142' y='80' width='12' height='12' rx='6' fill='#2a8f4a'/>`;
+ else if(k==='steps'){let s2='';for(let i=0;i<18;i++){const w=60-i*1.6,y=92-i*2.7;s2+=`<rect x='${100-w/2}' y='${y}' width='${w}' height='2.4' fill='${i%2?'#e6b422':'#f2d47a'}'/>`}o+=`<polygon points='-10,92 100,22 210,92' fill='#7fa07a'/>`+gr+s2+`<polygon points='70,44 100,28 130,44' fill='#e6b422'/><rect x='80' y='44' width='40' height='8' fill='#8a5a14'/>`}
+ return o+'</svg>'}
+const pic=(x,big)=>`<div class='pic${big?' big':''}' data-id='${x.id}'>${art(KIND[x.id]||'ker',x.s,x.id)}<img src='${ls.get('sy_im'+x.id,'img/'+x.id+'.jpg')}' alt='' loading='lazy' onerror='this.remove()'><a class='ph' href='https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.n)}' target='_blank' rel='noopener'>📷 ${S.lang==='te'?'ఫోటోలు':'Real photos'}</a><span class='tag'>${S.lang==='te'?'చిత్రం (సూచన)':'Illustration'}</span></div>`;
+/* ---- route line ---- */
+function paint(){S.tab==='ess'?essentials():S.tab==='map'?mapView():S.tab==='plan'?plan():list()}
+function mapView(){const M=T.filter(x=>!x.x),f=(a,b)=>hav(a.la,a.ln,b.la,b.ln),kk=k=>Math.round(k)+' '+t('km'),rd=k=>'≈'+Math.round(k*1.3)+' '+t('km')+' '+t('rd'),sh=x=>{const s=nm(x);return esc(s.length>24?s.slice(0,23)+'…':s)};
+ let ni=-1,nd=0;if(S.pos){let b=1e9;M.forEach((x,i)=>{const d=dist(x);if(d<b){b=d;ni=i;nd=d}})}
+ let h=ni>=0?`<div class='sum'><div>📍 ${t('nst')}: <b>#${M[ni].id} ${sh(M[ni])}</b> · ${kk(nd)}</div><div class='pn'>${ni>0?`<button data-m='${M[ni-1].id}'>◀ ${t('prv')}<br>#${M[ni-1].id} ${sh(M[ni-1])}<br><b>${kk(f(M[ni],M[ni-1]))}</b></button>`:''}${ni<M.length-1?`<button data-m='${M[ni+1].id}'>${t('nxt')} ▶<br>#${M[ni+1].id} ${sh(M[ni+1])}<br><b>${kk(f(M[ni],M[ni+1]))}</b></button>`:''}</div></div>`:`<div class='note'>${t('noGps')}</div>`;
+ M.forEach((x,i)=>{const k=x.s==='KL'?'kl':'',d=dist(x),p=M[i-1],n=M[i+1];
+  if(i===ni)h+=`<div class='st ${k}'><div></div><div class='you'>📍 ${t('here')} · ${kk(nd)}</div></div>`;
+  h+=`<div class='st ${k} ${i===ni?'here':''}'><div class='rail'><button class='dot' data-m='${x.id}'>${x.id}</button></div><div><button class='srow' data-m='${x.id}'><span>${esc(nm(x))}</span>${d!=null?`<small>${kk(d)}</small>`:''}</button>`;
+  if(S.sel===x.id)h+=`<div class='pnl'><div class='kv'><span>${t('fy')}</span><b>${d!=null?kk(d)+' · '+rd(d):'—'}</b></div>${p?`<div class='kv'><span>${t('fp')} (#${p.id})</span><b>${kk(f(x,p))} · ${rd(f(x,p))}</b></div>`:''}${n?`<div class='kv'><span>${t('tonx')} (#${n.id})</span><b>${kk(f(x,n))} · ${rd(f(x,n))}</b></div>`:''}<div class='badges'>${badges(x)}</div><div class='meta'>🕐 ${fmtT(x.t)}</div><div class='acts'><a class='btn p' href='${dirUrl(x)}' target='_blank' rel='noopener'>${t('dir')}</a><button class='btn s' data-d='${x.id}'>${t('det')}</button></div></div>`;
+  h+=`</div></div>`;
+  if(n)h+=`<div class='lg ${k}'><div></div><div class='lgt'>↓ ${kk(f(x,n))} · ${rd(f(x,n))}</div></div>`});
+ $('list').innerHTML=h+`<p class='meta'>${t('tapi')}</p>`;
+ if(ni>=0&&!S.sc){S.sc=1;const e=document.querySelector('.st.here');e&&e.scrollIntoView({block:'center'})}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-m]');if(!g)return;const id=+g.dataset.m;S.sel=S.sel===id?0:id;mapView();const r=document.querySelector(`.srow[data-m='${id}']`);r&&r.scrollIntoView({block:'nearest'})});
+/* ---- trip planner (From -> To, temples in between) ---- */
+S.pf='L3';S.pt='L2';S.pw=100;S.psel=-1;
+function pPt(k){if(!k)return null;if(k==='G')return S.pos?{la:S.pos[0],ln:S.pos[1],n:t('myloc')}:null;if(k[0]==='L'){const l=LOCS[+k.slice(1)];return l?{la:l[1],ln:l[2],n:l[0]}:null}const x=T.find(y=>y.id===+k.slice(1));return x?{la:x.la,ln:x.ln,n:nm(x),x}:null}
+function plan(){const A=pPt(S.pf),B=pPt(S.pt),kk=k=>Math.round(k)+' '+t('km'),rd=k=>'≈'+Math.round(k*1.3)+' '+t('km')+' '+t('rd');
+ const opt=c=>`<option value=''>${t('choose')}</option>${S.pos?`<option value='G'${c==='G'?' selected':''}>📍 ${t('myloc')}</option>`:''}<optgroup label='${t('places')}'>${LOCS.map((l,i)=>`<option value='L${i}'${c==='L'+i?' selected':''}>${l[0]}</option>`).join('')}</optgroup><optgroup label='${t('temples')}'>${T.map(x=>`<option value='T${x.id}'${c==='T'+x.id?' selected':''}>#${x.id} ${esc(nm(x))}</option>`).join('')}</optgroup>`;
+ let h=`<div class='pf'><label>${t('pfrom')}</label><select data-pk='pf'>${opt(S.pf)}</select><button class='sw' data-pswap='1' aria-label='swap'>⇅</button><label>${t('pto')}</label><select data-pk='pt'>${opt(S.pt)}</select><label>${t('pw')}</label><select data-pk='pw'>${[50,100,150].map(v=>`<option value='${v}'${S.pw===v?' selected':''}>${v} ${t('km')}</option>`).join('')}</select></div>`;
+ if(!A||!B){$('list').innerHTML=h+`<div class='note'>${t('pchoose')}</div>`;return}
+ const kx=Math.cos((A.la+B.la)/2*Math.PI/180)*111.32,ky=111.32,vx=(B.ln-A.ln)*kx,vy=(B.la-A.la)*ky,L2=vx*vx+vy*vy,L=Math.sqrt(L2);
+ const mids=T.filter(x=>!(A.x&&A.x.id===x.id)&&!(B.x&&B.x.id===x.id)).map(x=>{const px=(x.ln-A.ln)*kx,py=(x.la-A.la)*ky,tt=L2?(px*vx+py*vy)/L2:0,off=L?Math.abs(px*vy-py*vx)/L:Math.hypot(px,py);return{x,tt,off}}).filter(o=>o.tt>-0.03&&o.tt<1.03&&o.off<=S.pw).sort((a,b)=>a.tt-b.tt);
+ const st=[{p:A},...mids.map(o=>({p:{la:o.x.la,ln:o.x.ln,n:nm(o.x),x:o.x}})),{p:B}];
+ let tot=0;const cum=[0];for(let i=1;i<st.length;i++){tot+=hav(st[i-1].p.la,st[i-1].p.ln,st[i].p.la,st[i].p.ln);cum.push(tot)}
+ const direct=hav(A.la,A.ln,B.la,B.ln),wp=mids.slice(0,9).map(o=>o.x.la+','+o.x.ln).join('|'),gm=`https://www.google.com/maps/dir/?api=1&origin=${A.la},${A.ln}&destination=${B.la},${B.ln}${wp?'&waypoints='+encodeURIComponent(wp):''}`;
+ h+=`<div class='sum'><div><b>${esc(A.n)} → ${esc(B.n)}</b></div><div class='kv'><span>${t('pdirect')}</span><b>${kk(direct)} · ${rd(direct)}</b></div><div class='kv'><span>${t('pvia')}</span><b>${kk(tot)} · ${rd(tot)}</b></div><div class='kv'><span>${t('pn')}</span><b>${mids.length}</b></div><div class='acts'><a class='btn p' href='${gm}' target='_blank' rel='noopener'>${t('pmaps')}</a></div></div>`;
+ if(!mids.length)h+=`<div class='note'>${t('pnone')}</div>`;
+ st.forEach((s,i)=>{const x=s.p.x,k=x&&x.s==='KL'?'kl':'',lab=x?x.id:(i?'🏁':'📍'),sel=S.psel===i;
+  h+=`<div class='st ${k}'><div class='rail'><button class='dot' data-p='${i}'>${lab}</button></div><div><button class='srow' data-p='${i}'><span>${esc(s.p.n)}</span><small>${kk(cum[i])}</small></button>`;
+  if(sel)h+=`<div class='pnl'><div class='kv'><span>${t('sfrom')}</span><b>${kk(cum[i])} · ${rd(cum[i])}</b></div><div class='kv'><span>${t('sto')}</span><b>${kk(tot-cum[i])} · ${rd(tot-cum[i])}</b></div>${S.pos?`<div class='kv'><span>${t('fy')}</span><b>${kk(hav(S.pos[0],S.pos[1],s.p.la,s.p.ln))}</b></div>`:''}${x?`<div class='badges'>${badges(x)}</div><div class='meta'>🕐 ${fmtT(x.t)}</div><div class='acts'><a class='btn p' href='${dirUrl(x)}' target='_blank' rel='noopener'>${t('dir')}</a><button class='btn s' data-d='${x.id}'>${t('det')}</button></div>`:`<div class='acts'><a class='btn p' href='https://www.google.com/maps/dir/?api=1&destination=${s.p.la},${s.p.ln}' target='_blank' rel='noopener'>${t('dir')}</a></div>`}</div>`;
+  h+=`</div></div>`;
+  if(i<st.length-1){const d=cum[i+1]-cum[i];h+=`<div class='lg ${k}'><div></div><div class='lgt'>↓ ${kk(d)} · ${rd(d)}</div></div>`}});
+ $('list').innerHTML=h+`<p class='meta'>${t('pnote')}</p>`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.pk;if(!k)return;S[k]=k==='pw'?+e.target.value:e.target.value;S.psel=-1;plan()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-p],[data-pswap]');if(!g)return;if(g.dataset.pswap){const a=S.pf;S.pf=S.pt;S.pt=a;S.psel=-1}else{const i=+g.dataset.p;S.psel=S.psel===i?-1:i}plan()});
+/* ---- Telugu default, GPS switch, share, support ---- */
+const APP_URL=/claude|anthropic/.test(location.hostname)||!location.hostname?'https://sabarimala-guide.pages.dev':location.origin,UPI='bandaru411@ptyes';
+Object.assign(L.en,{gpsOn:'GPS ON',gpsOff:'GPS OFF',kmn:'',noloc:'Turn GPS on, or choose a starting point, to see distances.',tapi:'Tap a stop to see distance and details. Road distance is approximate.',pnote:'Temples near the way between your two places, in travel order. Road distance is approximate.',shareB:'📲 Share app',supB:'🙏 Support',supT:'🙏 Support this work',supP:'This app is free for all Ayyappa devotees. If it helps your yatra, please support the developer with any amount you like.',copy:'Copy UPI ID',copied:'Copied ✓',payU:'💛 Pay with any UPI app'});
+Object.assign(L.te,{gpsOn:'GPS ఆన్',gpsOff:'GPS ఆఫ్',kmn:'',mapt:'రూట్ లైన్',planT:'ట్రిప్ ప్లాన్',noloc:'దూరాలు చూడటానికి GPS ఆన్ చేయండి, లేదా ప్రారంభ స్థలం ఎంచుకోండి.',tapi:'దూరం, వివరాల కోసం క్షేత్రాన్ని నొక్కండి. రోడ్డు దూరం సుమారుగా మాత్రమే.',pnote:'మీరు ఎంచుకున్న రెండు చోట్ల మధ్య, దారిలో ఉన్న క్షేత్రాలు ప్రయాణ క్రమంలో. రోడ్డు దూరం సుమారుగా మాత్రమే.',shareB:'📲 షేర్ చేయండి',supB:'🙏 సహాయం',supT:'🙏 ఈ సేవకు సహాయం చేయండి',supP:'ఈ యాప్ అయ్యప్ప భక్తులందరికీ ఉచితం. మీ యాత్రకు ఉపయోగపడితే, మీ ఇష్టమైన మొత్తంతో నాకు సహాయం చేయండి.',copy:'UPI ID కాపీ',copied:'కాపీ అయింది ✓',payU:'💛 UPI యాప్ తో చెల్లించండి'});
+function gpsUi(){const b=$('gps');if(!b)return;const on=!!S.gpsOn;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);$('gpsL').textContent=on?t('gpsOn'):t('gpsOff')}
+function stopGps(){try{if(wid!=null)navigator.geolocation.clearWatch(wid)}catch(e){}wid=null;S.gpsOn=false;if(S.label==='gps'){S.pos=null;S.label='';S.sort='route'}refresh(true)}
+async function share(){const txt=S.lang==='te'?'🔱 శబరిమల యాత్ర గైడ్ – అయ్యప్ప మాల భక్తుల కోసం 32 ఆలయాల సమాచారం, రూట్, దూరాలు తెలుగులో. ఉచితం:':'🔱 Sabarimala Yatra Guide – free guide for Ayyappa Mala pilgrims: 32 temples, routes and distances, in Telugu & English:';try{if(navigator.share){await navigator.share({title:t('ttl'),text:txt,url:APP_URL});return}}catch(e){if(e&&e.name==='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+APP_URL),'_blank')}
+function support(){$('shr').textContent=t('shareB');$('spt').textContent=t('supB');const u=`upi://pay?pa=${UPI}&pn=${encodeURIComponent('Sabarimala Yatra Guide')}&cu=INR&tn=${encodeURIComponent('Support')}`;
+ $('sup').innerHTML=`<div class='sup'><h4>${t('supT')}</h4><p>${t('supP')}</p><div class='upi'><b>${UPI}</b><button id='cpy'>${t('copy')}</button></div><a class='btn p' href='${u}'>${t('payU')}</a></div>`;
+ $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(UPI)}catch(e){const i=document.createElement('input');i.value=UPI;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(_){}i.remove()}$('cpy').textContent=t('copied')}}
+$('shr').onclick=share;$('spt').onclick=()=>$('sup').scrollIntoView({behavior:'smooth'});
+/* ---- v3: nearest-5 route map, Distances tab ---- */
+Object.assign(L.en,{planT:'Distances',r5T:'Your 5 nearest temples',r5note:'Visit in this order: each next temple is the closest one to the temple before it.',openFs:'🔎 Open full-screen map',gpsNeed:'Turn GPS on to see your 5 nearest temples and the route between them.',you:'You',fromPrev:'From previous',totalR:'Total route',dPick:'Tap a temple to see its distance to every other temple.',dFrom:'Distances from',dAll:'All temples',emT:'🆘 Emergency & Sabarimala Virtual-Q',amb:'Ambulance'});
+Object.assign(L.te,{planT:'దూరాలు',r5T:'మీకు దగ్గరలోని 5 ఆలయాలు',r5note:'ఈ క్రమంలో వెళ్తే మంచిది — ప్రతి తర్వాతి ఆలయం ముందటి దానికి దగ్గరిది.',openFs:'🔎 పూర్తి స్క్రీన్ మ్యాప్ తెరవండి',gpsNeed:'మీకు దగ్గరలోని 5 ఆలయాలు, వాటి మధ్య దారి చూడటానికి GPS ఆన్ చేయండి.',you:'మీరు',fromPrev:'ముందటి దాని నుంచి',totalR:'మొత్తం దూరం',dPick:'ఒక ఆలయాన్ని నొక్కండి — దాని నుంచి మిగతా అన్ని ఆలయాలకు దూరం కనిపిస్తుంది.',dFrom:'ఇక్కడి నుంచి దూరాలు',dAll:'అన్ని ఆలయాలు',emT:'🆘 అత్యవసరం & శబరిమల వర్చువల్ క్యూ',amb:'అంబులెన్స్'});
+const kmF=k=>Math.round(k)+' '+t('km'),rdF=k=>'≈'+Math.round(k*1.2)+' '+t('km')+' '+t('rd'),shortN=x=>{const s=nm(x).split(' – ')[0].replace(/ Temple$/,'');return s.length>22?s.slice(0,21)+'…':s};
+function near5(){if(!S.pos)return null;const c=T.map(x=>({x,d:dist(x)})).sort((a,b)=>a.d-b.d).slice(0,5);let cur={la:S.pos[0],ln:S.pos[1]};const left=c.slice(),ord=[];while(left.length){let bi=0,bd=1e9;left.forEach((o,i)=>{const d=hav(cur.la,cur.ln,o.x.la,o.x.ln);if(d<bd){bd=d;bi=i}});const o=left.splice(bi,1)[0];o.leg=bd;ord.push(o);cur=o.x}return ord}
+function routeSvg(o,W,H,big){
+ const pts=[{la:S.pos[0],ln:S.pos[1],u:1}].concat(o.map((z,i)=>({la:z.x.la,ln:z.x.ln,z,i})));
+ const la=pts.map(p=>p.la),lo=pts.map(p=>p.ln),la0=Math.min(...la),la1=Math.max(...la),lo0=Math.min(...lo),lo1=Math.max(...lo),kx=Math.cos((la0+la1)/2*Math.PI/180);
+ const sx=Math.max((lo1-lo0)*kx,0.02),sy=Math.max(la1-la0,0.02),pad=big?52:38,sc=Math.min((W-2*pad)/sx,(H-2*pad)/sy),ox=(W-sx*sc)/2,oy=(H-sy*sc)/2;
+ pts.forEach(p=>{p.x=ox+(p.ln-lo0)*kx*sc;p.y=oy+(la1-p.la)*sc});
+ const r=big?15:12,fs=big?13:11;
+ let s=`<svg viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid meet' xmlns='http://www.w3.org/2000/svg'><rect width='${W}' height='${H}' rx='14' style='fill:var(--tl2)'/>`;
+ for(let g=1;g<6;g++){s+=`<line x1='${g*W/6}' y1='0' x2='${g*W/6}' y2='${H}' style='stroke:var(--bd)' stroke-width='1' opacity='.6'/><line x1='0' y1='${g*H/6}' x2='${W}' y2='${g*H/6}' style='stroke:var(--bd)' stroke-width='1' opacity='.6'/>`}
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];s+=`<line x1='${a.x}' y1='${a.y}' x2='${b.x}' y2='${b.y}' stroke='#e8890c' stroke-width='${big?4:3}' stroke-linecap='round' stroke-dasharray='${big?'10 7':'8 6'}'/>`}
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,tx=Math.round(b.z.leg)+' '+t('km'),w=tx.length*fs*.6+12;s+=`<rect x='${mx-w/2}' y='${my-fs/2-4}' width='${w}' height='${fs+8}' rx='8' style='fill:var(--card);stroke:var(--sf)' stroke-width='1.2'/><text x='${mx}' y='${my+fs/2-1}' text-anchor='middle' font-size='${fs}' font-weight='700' style='fill:var(--ink)'>${tx}</text>`}
+ pts.forEach(p=>{const left=p.x>W*.6,dx=left?-(r+6):(r+6),an=left?'end':'start',lab=p.u?t('you'):shortN(p.z.x);
+  if(p.u)s+=`<circle cx='${p.x}' cy='${p.y}' r='${r+7}' fill='#1a73e8' opacity='.22'/><circle cx='${p.x}' cy='${p.y}' r='${r-3}' fill='#1a73e8' stroke='#fff' stroke-width='3'/>`;
+  else s+=`<g${big?` data-r='${p.i}' style='cursor:pointer'`:''}><circle cx='${p.x}' cy='${p.y}' r='${r+(big&&S.rsel===p.i?5:0)}' fill='${p.z.x.s==='KL'?'#0f6b6b':'#c9710a'}' stroke='#fff' stroke-width='3'/><text x='${p.x}' y='${p.y+fs/2-1}' text-anchor='middle' font-size='${fs}' font-weight='800' fill='#fff'>${p.i+1}</text></g>`;
+  s+=`<text x='${p.x+dx}' y='${p.y+4}' text-anchor='${an}' font-size='${fs}' font-weight='700' style='fill:var(--ink);stroke:var(--card);stroke-width:3px;paint-order:stroke'>${esc(lab)}</text>`});
+ return s+'</svg>'}
+S.rsel=-1;S.dsel=0;
+function mapView(){
+ if(!S.pos){$('list').innerHTML=`<div class='note'>${t('gpsNeed')}</div>`;return}
+ const o=near5();let tot=0;o.forEach(z=>tot+=z.leg);
+ let h=`<div class='sum'><div><b>${t('r5T')}</b></div><div class='meta'>${t('r5note')}</div></div><div class='mapbox'>${routeSvg(o,360,340,0)}</div><button class='btn p' data-fs='1' style='width:100%;margin:10px 0'>${t('openFs')}</button>`;
+ o.forEach((z,i)=>{h+=`<div class='drow ${z.x.s==='KL'?'kl':''}'><span class='dn'>${i+1}</span><span class='dnm'>${esc(nm(z.x))}<small>${i?t('fromPrev'):t('fy')} · ${kmF(z.leg)} · ${rdF(z.leg)}</small></span><a class='btn s' style='flex:none;width:auto;padding:0 14px;min-height:42px' href='${dirUrl(z.x)}' target='_blank' rel='noopener'>🧭</a></div>`});
+ $('list').innerHTML=h+`<div class='kv'><span>${t('totalR')}</span><b>${kmF(tot)} · ${rdF(tot)}</b></div>`}
+function fsRender(){const o=near5();if(!o)return;let tot=0;o.forEach(z=>tot+=z.leg);const sel=S.rsel>=0?o[S.rsel]:null;let info='';
+ if(sel){info=`<div class='num'>${S.rsel+1} · ${sel.x.s==='TN'?t('tn'):t('kl')}</div><h3 style='margin:2px 0 6px'>${esc(nm(sel.x))}</h3><div class='kv'><span>${t('fy')}</span><b>${kmF(sel.d)} · ${rdF(sel.d)}</b></div>${S.rsel?`<div class='kv'><span>${t('fromPrev')}</span><b>${kmF(sel.leg)} · ${rdF(sel.leg)}</b></div>`:''}<div class='badges'>${badges(sel.x)}</div><div class='acts'><a class='btn p' href='${dirUrl(sel.x)}' target='_blank' rel='noopener'>${t('dir')}</a><button class='btn s' data-d='${sel.x.id}'>${t('det')}</button></div>`}
+ else info=o.map((z,i)=>`<div class='kv' data-r='${i}' style='cursor:pointer'><span><b>${i+1}</b> ${esc(nm(z.x))}</span><b>${kmF(z.leg)}</b></div>`).join('')+`<div class='kv'><span>${t('totalR')}</span><b>${kmF(tot)} · ${rdF(tot)}</b></div>`;
+ $('fs').innerHTML=`<div class='fsh'><b>${t('r5T')}</b><button class='x2' data-fsx='1' aria-label='Close'>✕</button></div><div class='fsmap'>${routeSvg(o,360,520,1)}</div><div class='fsb'>${info}</div>`}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-fs],[data-fsx],[data-r]');if(!g)return;if(g.dataset.fs!==undefined){S.rsel=-1;$('fs').classList.add('show');document.body.style.overflow='hidden';fsRender()}else if(g.dataset.fsx!==undefined){$('fs').classList.remove('show');document.body.style.overflow=''}else{const i=+g.dataset.r;S.rsel=S.rsel===i?-1:i;fsRender()}});
+function plan(){const sel=S.dsel?T.find(x=>x.id===S.dsel):null;let h='';
+ if(!sel){h=`<div class='note'>${t('dPick')}</div>`;T.forEach(x=>{const d=dist(x);h+=`<button class='drow ${x.s==='KL'?'kl':''}' data-dt='${x.id}'><span class='dn'>${x.id}</span><span class='dnm'>${esc(nm(x))}<small>${esc(alt(x))}</small></span>${d!=null?`<span class='dd'>${kmF(d)}<small>${t('fy')}</small></span>`:''}</button>`})}
+ else{const rows=T.filter(x=>x.id!==sel.id).map(x=>({x,d:hav(sel.la,sel.ln,x.la,x.ln)})).sort((a,b)=>a.d-b.d);
+  h=`<div class='sum'><div class='num'>${t('dFrom')}</div><h3 style='margin:2px 0 6px;font-size:19px'>${esc(nm(sel))}</h3>${S.pos?`<div class='meta'>📍 ${t('fy')}: ${kmF(dist(sel))} · ${rdF(dist(sel))}</div>`:''}<div class='acts'><a class='btn p' href='${dirUrl(sel)}' target='_blank' rel='noopener'>${t('dir')}</a><button class='btn s' data-dback='1'>← ${t('dAll')}</button></div></div>`;
+  rows.forEach(z=>{h+=`<button class='drow ${z.x.s==='KL'?'kl':''}' data-dt='${z.x.id}'><span class='dn'>${z.x.id}</span><span class='dnm'>${esc(nm(z.x))}<small>${esc(alt(z.x))}</small></span><span class='dd'>${kmF(z.d)}<small>${rdF(z.d)}</small></span></button>`})}
+ $('list').innerHTML=h}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-dt],[data-dback]');if(!g)return;S.dsel=g.dataset.dback?0:+g.dataset.dt;plan();scrollTo({top:0})});
+function support(){$('shr').textContent=t('shareB');$('spt').textContent=t('supB');const u=`upi://pay?pa=${UPI}&pn=${encodeURIComponent('Sabarimala Yatra Guide')}&cu=INR&tn=${encodeURIComponent('Support')}`;
+ $('sup').innerHTML=`<div class='sup'><h4>${t('supT')}</h4><p>${t('supP')}</p><div class='upi'><b>${UPI}</b><button id='cpy'>${t('copy')}</button></div><a class='btn p' href='${u}'>${t('payU')}</a></div><div class='sup' style='margin-top:10px'><h4>${t('emT')}</h4><p>${t('vqn')}</p><div class='acts'><a class='btn p' href='tel:112'>112</a><a class='btn s' href='tel:108'>108 ${t('amb')}</a></div><div class='acts'><a class='btn s' href='https://sabarimalaonline.org' target='_blank' rel='noopener'>${t('open_site')}</a></div></div>`;
+ $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(UPI)}catch(e){const i=document.createElement('input');i.value=UPI;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(_){}i.remove()}$('cpy').textContent=t('copied')}}
+/* ---- Heritage UI: full Telugu content, bottom nav, localized times ---- */
+Object.assign(L.en,{sar:'Swamiye Saranam Ayyappa',tcount:'temples'});
+Object.assign(L.te,{sar:'స్వామియే శరణం అయ్యప్ప',tcount:'ఆలయాలు'});
+const DT={Kanchipuram:'కాంచీపురం',Vellore:'వెల్లూరు',Tiruvannamalai:'తిరువణ్ణామలై',Cuddalore:'కడలూరు',Thanjavur:'తంజావూరు',Tiruchirappalli:'తిరుచిరాపల్లి',Dindigul:'దిండిగల్',Madurai:'మదురై',Ramanathapuram:'రామనాథపురం',Thoothukudi:'తూత్తుకుడి',Kanyakumari:'కన్యాకుమారి',Thiruvananthapuram:'తిరువనంతపురం',Kollam:'కొల్లం',Pathanamthitta:'పత్తనంతిట్ట',Kottayam:'కొట్టాయం',Tiruvallur:'తిరువళ్ళూరు',Chengalpattu:'చెంగల్పట్టు',Thrissur:'త్రిస్సూర్',Ernakulam:'ఎర్నాకులం',Alappuzha:'ఆలప్పుళ'};
+const dN=x=>S.lang==='te'?(DT[x.d]||x.d):x.d;
+const TE={
+1:{g:'కామాక్షి అమ్మవారు (శక్తి పీఠం)',p:'గాంధీ రోడ్డు దగ్గర మునిసిపల్/రోడ్డు పక్క పార్కింగ్. కార్లకు సుమారు ₹30–50. సందులు ఇరుకు; బస్సులు, టెంపో ట్రావెలర్లు బైపాస్ వద్ద ఆపి 5–10 నిమిషాలు నడవాలి.',tip:'చెప్పుల స్టాండ్ గుడి బయట (₹5). శుక్రవారం, పండుగ సాయంత్రాల్లో రద్దీ ఎక్కువ. గేటు దగ్గర ప్రసాదం షాపులు ఉంటాయి.',i:'గాంధీ రోడ్డు ప్రాంతంలో అలంకార గోపురం; గర్భగుడిపై బంగారు విమానం, పక్కనే పవిత్ర కోనేరు.'},
+2:{g:'శ్రీ లక్ష్మీ నారాయణి',p:'తిరుమలైకోడి ప్రాంగణంలో పెద్ద ఉచిత కారు/బస్ పార్కింగ్. లోపల నక్షత్ర ఆకార దారిలో 1.5–2 కి.మీ. నడక; పెద్దలకు బ్యాటరీ వాహనాలు ఉండవచ్చు.',tip:'ఫోన్లు, బ్యాగులు, కెమెరాలు గేటు వద్ద క౗ంటర్‌లో డిపాజిట్ చేయాలి. స౗కర్యవంతమైన దుస్తులు వేసుకోండి; వారాంతాల్లో క్యూ పెద్దది. ఫోటోలు నిషేధం.',i:'కొండ మీద ఆలయమంతా బంగారంతో మెరుస్తుంది; చుట్టూ నక్షత్ర ఆకారపు తోట నడకదారి.'},
+3:{g:'అరుణాచలేశ్వరుడు (అగ్ని లింగం)',p:'తూర్పు రాజగోపురం దగ్గర, గిరివలయం రోడ్డులో పెయిడ్ పార్కింగ్ (కారుకు ₹50–100). పౌర్ణమి రోజుల్లో రద్దీ, రోడ్లు మూసివేస్తారు — దూరంగా ఆపి నడవండి.',tip:'గిరివలయం చెప్పులు లేకుండా చేయాలి; సమయం తక్కువైతే మాల భక్తులు దాటవేస్తారు. మధ్యాహ్నం అన్నదానం ఉంటుంది. సమయం తక్కువుంటే ప౗ర్ణమి వద్దు.',i:'అరుణాచల కొండ పాదం వద్ద భారీ గోపురాలు (రాజగోపురం సుమారు 217 అడుగులు).'},
+4:{g:'నటరాజస్వామి (ఆకాశ లింగం)',p:'శివకామి అమ్మన్ / సన్నిధి వీధి వైపు పార్కింగ్; కారుకు ₹30–50. బస్సులు బస్టాండ్‌లోని పార్కింగ్‌లో ఆపి నడవాలి.',tip:'చిత్ సభ వద్ద పురుషులు షర్ట్ తీయమంటారు. మధ్యాహ్నం 12 నుంచి 5 వరకు మూసివేత — ఉదయం 6కి లేదా సాయంత్రం 5 తర్వాత వెళ్ళండి.',i:'పెద్ద ప్రాంగణం చుట్టూ నాలుగు ఎత్తైన గోపురాలు; మధ్యలో బంగారు పైకప్పు చిత్ సభ.'},
+5:{g:'బృహదీశ్వరుడు (శివుడు)',p:'ప్రధాన ద్వారం ఎదురుగా పెయిడ్ పార్కింగ్ (కారు ~₹30, బస్సు ~₹100). సులభమైన దారి, బోర్డులు ఉంటాయి.',tip:'విశాలమైన లోపలి ప్రాంగణం — పెద్దలు విశ్రాంతి తీసుకోవచ్చు. సాయంత్రం దీపాలంకరణ అందంగా ఉంటుంది. మధ్యాహ్నం రాళ్ల నేల చాలా వేడి — అనుమతి ఉన్న చోట సాక్స్ వేసుకోండి.',i:'ఒకే ఎత్తైన గ్రానైట్ విమానం (~66 మీ.), ముందు భారీ ఏకశిలా నంది.'},
+6:{g:'రంగనాథస్వామి (శయన విష్ణువు)',p:'రాయగోపురం / దక్షిణ ఉత్తర వీధి దగ్గర పెయిడ్ పార్కింగ్; కారు ₹30–60. బస్సులు, టెంపోలు శ్రీరంగం బస్టాండ్ వైపు ఆపాలి.',tip:'21 గోపురాల భారీ ప్రాంగణం — 2–3 గంటలు కేటాయించండి. స్పెషల్ ఎంట్రీ టికెట్ (₹50/₹250) క్యూ తగ్గిస్తుంది. రాయగోపురం ఎక్కడం ఐచ్ఛికం.',i:'21 గోపురాల అతి పెద్ద ప్రాంగణం; రాజగోపురం ఆసియాలోనే ఎత్తైన ఆలయ గోపురాలలో ఒకటి.'},
+7:{g:'మురుగన్ (దండాయుధపాణి)',p:'కొండ అడుగున (ఆదివారం / గిరి వీధి) పెయిడ్ పార్కింగ్; కారు ₹50–100. పైకి 659 మెట్లు, లేదా కింద నుంచి విన్చ్ (₹20–50) / రోప్ కార్ (₹50).',tip:'కొండ పైన ఫోన్లు/కెమెరాలకు అనుమతి లేదు; విన్చ్ స్టేషన్ క్లోక్ రూమ్ వాడండి. వారాంతాలు, థై పూసం రోజుల్లో విన్చ్ క్యూ 1–2 గంటలు. కింద గుండు (ముడి) క౗ంటర్లు ఉన్నాయి.',i:'కొండ శిఖరంపై బంగారు విమానం గల ఆలయం; కింద విన్చ్, రోప్ కార్ స్టేషన్లు.'},
+8:{g:'మీనాక్షి అమ్మవారు & సుందరేశ్వరుడు',p:'పశ్చిమ చిత్తిరై వీధి/తెప్పకుళం దగ్గర బహుళ అంతస్తుల కార్ పార్కింగ్ (₹40–60). బస్సులు పెరియార్ లేదా మట్టుతవని వద్ద ఆపి ఆటో/క్యాబ్ వాడండి. పాత పట్టణంలో వన్‌వే రోడ్లు.',tip:'కఠినం: ఫోన్లు గేటు క౗ంటర్‌లో డిపాజిట్ (₹5). బ్యాగులు స్కాన్ చేస్తారు. రాత్రి పల్లియరై ఊరేగింపు (~9 గంటలకు) ప్రత్యేకం. స్పెషల్ దర్శనం టికెట్ ₹50–100.',i:'మదురై పాత పట్టణంలో నాలుగు రంగురంగుల ఎత్తైన గోపురాలు; లోపల బంగారు తామర కోనేరు.'},
+9:{g:'రామనాథస్వామి (జ్యోతిర్లింగం)',p:'తూర్పు కార్ వీధి / అగ్ని తీర్థం బీచ్ రోడ్డు దగ్గర పెద్ద పార్కింగ్ (కారు ₹50, బస్సు ₹100). వారాంతాల్లో పాంబన్ వంతెన వద్ద ఓపిక అవసరం.',tip:'22 తీర్థాల స్నానం: గైడ్లు ఒక్కొక్కరికి ~₹25–50. తడి బట్టలతో గర్భగుడిలోకి వెళ్లకండి — స్నానం తర్వాత మార్చుకోండి. విలువైనవి లాకర్‌లో (₹5–20) ఉంచండి.',i:'భారతదేశంలో అతి పొడవైన స్తంభాల ప్రాకారాలు; సముద్ర ముఖంగా అగ్ని తీర్థం బీచ్.'},
+10:{g:'మురుగన్ (సెంథిలాండవర్)',p:'బీచ్ రోడ్డు, బస్టాండ్ దగ్గర పెద్ద పార్కింగ్ (కారు ₹30–50, బస్సు ₹100). గాలి, ఇసుక ఉంటుంది; ప్రధాన గేటుకు 300–500 మీ. నడక.',tip:'స్కంద పుష్కరిణి వద్ద సముద్ర స్నానం చేస్తారు. రోజూ ఉచిత అన్నదానం. పిల్లలతో బలమైన అలలను గమనించండి.',i:'అలలకు ఎదురుగా సముద్ర తీరంలో 9 అంతస్తుల గోపురం గల ఆలయం.'},
+11:{g:'కన్యాకుమారి అమ్మవారు (భగవతి)',p:'సన్‌రైజ్ పాయింట్ / గాంధీ మండపం రోడ్డు దగ్గర పెయిడ్ పార్కింగ్ (కారు ₹50, బస్సు ₹100–150). వివేకానంద శిల ఫెర్రీ జెట్టీ దగ్గరే.',tip:'లోపల పురుషులు షర్ట్ తీయాలి. ఫెర్రీ టికెట్ (₹20–50) — క్యూ 30–90 నిమిషాలు; సుమారు సాయంత్రం 4కి ఫెర్రీ ఆగుతుంది. సూర్యోదయం/సూర్యాస్తమయ పాయింట్లలో రద్దీ.',i:'భారత భూభాగం దక్షిణ కొనలో చిన్న సముద్ర తీర ఆలయం; సముద్రంలో వివేకానంద శిల, తిరువళ్ళువర్ విగ్రహం కనిపిస్తాయి.'},
+12:{g:'పద్మనాభస్వామి (అనంతశయన విష్ణువు)',p:'తూర్పు కోట / శ్రీకంఠేశ్వరం దగ్గర పరిమిత కారు పార్కింగ్ (~₹30–50). బస్సులు, టెంపో ట్రావెలర్లు తూర్పు కోట బస్టాండ్ లేదా చాలై వద్ద ఆపి ~500 మీ. నడవాలి.',tip:'కఠినం: ఫోన్లు, కెమెరాలు, బ్యాగులు, తోలు, ఎలక్ట్రానిక్స్ లోపలికి అనుమతి లేదు — బయట ఉచిత క్లోక్ రూమ్ వాడండి. హిందువులకు మాత్రమే ప్రవేశం. ఉదయమే వెళ్ళండి; వారాంతాల్లో క్యూ 1–2 గంటలు.',dx:'పురుషులు: ముండు/ధోతి మాత్రమే, షర్ట్, బనియన్ వద్దు. మహిళలు: చీర, సెట్-ముండు లేదా చుడీదార్ పై ధోతి. ప్యాంట్లు, షార్ట్స్ అనుమతి లేదు — అద్దెకు ముండు దొరుకుతుంది.',i:'తూర్పు కోటలో 7 అంతస్తుల గోపురం; లోపల శయన విష్ణువు; శిల్ప స్తంభాల రాతి ప్రాకారాలు.'},
+13:{g:'ఆట్టుకల్ భగవతి (కన్నకి)',p:'గుడి దగ్గర చిన్న పార్కింగ్; ఆట్టుకల్ టెంపుల్ రోడ్డు పక్కన (కారు ~₹30). పొంగల (ఫిబ్రవరి–మార్చి) సమయంలో విపరీత రద్దీ.',tip:'లోపల ఫోన్లు/కెమెరాలు అనుమతి లేదు; క౗ంటర్‌లో ఉంచండి. పొంగల పాయసం, తలప్పొలి నైవేద్యాలు. వారం రోజుల్లో క్యూ తక్కువ.',dx:'పురుషులు: ముండు/ధోతి; గర్భగుడి వద్ద షర్ట్ తీయాలి. మహిళలు: చీర/సెట్-ముండు లేదా శాలువాతో మర్యాదైన చుడీదార్.',i:'ఆట్టుకల్ జంక్షన్ దగ్గర రంగుల శిల్పాల గోపురం; పొంగల మైదానాలతో రద్దీ ప్రాంగణం.'},
+14:{g:'బాల శాస్త (అయ్యప్ప బాల రూపం)',p:'కల్లడ నది ఒడ్డున గుడి దగ్గర ఉచిత/తక్కువ ఖర్చు పార్కింగ్; కార్లు, చిన్న వ్యాన్లు సరిపోతాయి; బస్సులు ప్రధాన రోడ్డు వద్ద ఆపాలి.',tip:'నదిలోని చేపలకు హాని చేయకండి — ఆహారం వేయడం సంప్రదాయం. మాల భక్తులు దర్శనానికి ముందు నదిలో స్నానం చేస్తారు. పండుగ రోజుల్లో సాధారణ అన్నదానం.',i:'కల్లడ నది ఒడ్డున అడవి పక్కన ప్రశాంత ఆలయం; ఘాట్ వద్ద చేపల గుంపులు.'},
+15:{g:'పుష్కలా దేవి సమేత క౗మార శాస్త',p:'షెంకొట్టై–పునలూర్ రోడ్డులో తమిళనాడు–కేరళ సరిహద్దు దగ్గర రోడ్డు పక్క, చిన్న పార్కింగ్; కార్లకు సరే, బస్సులు ప్రధాన రోడ్డుపై ఆపాలి (కొండ, ఇరుకు మలుపులు).',tip:'సరిహద్దు కొండ రోడ్డు; రాత్రి డ్రైవ్ చేసేటప్పుడు జాగ్రత్త. డిసెంబర్‌లో తిరుకల్యాణం జరుపుతారు. ఆహార దుకాణాలు తక్కువ.',i:'షెంకొట్టై రోడ్డులో అడవి చుట్టూ సరిహద్దు కొండ ఆలయం.'},
+16:{g:'పూర్ణా పుష్కలా సహిత గృహస్థ శాస్త',p:'నది రోడ్డు పక్కన చిన్న పార్కింగ్; కార్లు/వ్యాన్లకే. అడవి రోడ్డు, ఇరుకు మలుపులు — పెద్ద బస్సులు వద్దు; ప్రధాన రోడ్డు వద్ద ఆపి లోకల్ జీప్ వాడండి.',tip:'అడవి దారి: చీకటి పడ్డాక డ్రైవ్ వద్దు; నెట్‌వర్క్ తక్కువ కాబట్టి ముందే దారి డ౗న్‌లోడ్ చేసుకోండి. నూనె దీపాల నైవేద్యం సాధారణం.',i:'అడవి మధ్యలో అచ్చన్‌కోవిల్ నది ఒడ్డున ప్రశాంత ఆలయం.'},
+17:{g:'అయ్యప్ప (ధర్మశాస్త)',p:'రాజభవన ప్రాంగణంలో, అచ్చన్‌కోవిల్ నది ఒడ్డున ఉచిత పార్కింగ్; బస్సులు, టెంపో ట్రావెలర్లకు విశాలమైన చోటు ఉంది.',tip:'మండల కాలంలో ఉచిత అన్నదానం. ప్యాలెస్ మ్యూజియం, తిరువాభరణం గది (చూడటానికి మాత్రమే) సందర్శించండి. ఎరుమేలికి ముందు విశ్రాంతికి ప్రశాంతమైన చోటు.',i:'అచ్చన్‌కోవిల్ నది ఒడ్డున రాజభవన సముదాయం; సాధారణ కేరళ శైలి శాస్తా గుడి.'},
+18:{g:'అయ్యప్ప (ధర్మశాస్త); వావర్ స్వామి ఆలయం',p:'ఎరుమేలి–ముండక్కయం రోడ్డు పక్కన పెయిడ్ పార్కింగ్; కార్లు ₹50–100, బస్సులు సీజన్‌లో ₹150–300. నవంబర్–జనవరి రద్దీ — బయట ఆపి పేట్ట తుళ్ళల్ మైదానానికి నడవండి.',tip:'పేట్ట తుళ్ళల్ ముందు పేరూర్ తోడులో స్నానం చేయండి. వావర్ మసీదులో మిరియాలు/కొబ్బరికాయ సమర్పించండి; లోపల చెప్పులు వద్దు. రద్దీలో డబ్బు, ID జాగ్రత్త.',i:'అయ్యప్ప ఆలయం, దగ్గరలోనే తెల్లని వావర్ మసీదు — పేట్ట మైదానం వద్ద సామరస్య జంట.'},
+19:{g:'శబరిమలకు ద్వారం (నిలక్కల్ మహాదేవ, పంపా గణపతి ఆలయాలు)',p:'నిలక్కల్ బేస్ క్యాంప్: సీజన్‌లో అన్ని ప్రైవేట్ వాహనాలకు తప్పనిసరి పార్కింగ్ (కారు ₹50–100, బస్సు రోజుకు ₹300–500). ప్రైవేట్ వాహనాలు పంపాకు అనుమతి లేదు — KSRTC షటిల్ ఒక వైపు ~₹50–80 (~20 కి.మీ., 45 నిమిషాలు). పంపాలో పార్కింగ్ లేదు, స్నాన ఘాట్ మాత్రమే.',tip:'ట్రెక్: పంపా → గణపతి ఆలయం → నీలిమల → అప్పాచిమేడు → శబరిపీఠం → శరంకుత్తి → సన్నిధానం. పెద్దలకు డోలీ (₹5,000+, క౗ంటర్ ధరలు). నిలక్కల్‌లో బట్టలు, ఆహార క౗ంటర్లు. నెట్‌వర్క్ బలహీనం — వర్చువల్ క్యూ స్క్రీన్‌షాట్ ఉంచుకోండి.',i:'నిలక్కల్ వద్ద పెద్ద వాహన బేస్ క్యాంప్; ట్రెక్ మొదలయ్యే చోట పంపా నది, గణపతి గుడి.'},
+20:{g:'అయ్యప్ప స్వామి (ధర్మశాస్త)',p:'పంపా దాటి వాహనాలకు అనుమతి లేదు. నిలక్కల్‌లో ఆపి KSRTC లో పంపా, అక్కడి నుంచి సన్నిధానానికి (4.5 కి.మీ.) నడవాలి. రద్దీ కాలంలో (నవంబర్–జనవరి) రోజువారీ పరిమితులు ఉంటాయి.',tip:'వర్చువల్ క్యూ బుకింగ్ + అసలు ఆధార్ తప్పనిసరి. ఇరుముడి నియమం: ఇరుముడి ఉన్నవారే 18 మెట్లు ఎక్కాలి (ఇతరులు ఉత్తర ద్వారం). గర్భగుడి ప్రాంతంలో ఫోన్లు పూర్తిగా నిషేధం. సమయాలు పూజల షెడ్యూల్, సీజన్‌ను బట్టి మారుతాయి — అధికారిక అప్‌డేట్లు చూడండి.',i:'కొండపై బంగారు పైకప్పు గర్భగుడికి ఎక్కే 18 బంగారు మెట్లు (పదునెట్టాంపడి).'},
+21:{g:'మురుగన్ (తణిగై వేలన్)',p:'కొండ అడుగున, ఘాట్ రోడ్డు పక్కన పార్కింగ్; కారు ₹30–50. పైకి 365 మెట్లు, లేదా వాహనాలకు కొండ రోడ్డు (చిన్న రుసుం).',tip:'కొండ పైన ఫోన్లు/కెమెరాలపై ఆంక్షలు. మంగళవారాలు, కృత్తిక రోజులు, నూతన సంవత్సర రాత్రి (పడి ఉత్సవం) విపరీత రద్దీ.',i:'365 మెట్లు, వాహన రోడ్డు ఉన్న కొండ ఆలయం; రాతి గుట్టపై మురుగన్ గుడి.'},
+22:{g:'శివ & విష్ణు గుడులు (పల్లవ కాలం)',p:'టికెట్ క౗ంటర్ దగ్గర పెద్ద పెయిడ్ పార్కింగ్ (కారు ~₹50, బస్సు ~₹100). ECR నుంచి సులభం; వారాంతాల్లో రద్దీ.',tip:'ASI స్మారక చిహ్నం — ప్రవేశ టికెట్ (భారతీయులకు ~₹40). సాధారణ పూజలు జరిగే గుడి కాదు. వేడి తప్పించడానికి ఉదయం లేదా సాయంత్రం వెళ్ళండి.',i:'బంగాళాఖాతం తీరంలో రెండు చిన్న మొనదేలిన గ్రానైట్ పల్లవ గుడులు.'},
+23:{g:'సమయపురం మారియమ్మన్',p:'చెన్నై–తిరుచ్చి హైవే వైపు పెద్ద ఉచిత/పెయిడ్ పార్కింగ్; కార్లు ₹20–50, బస్సులు ₹100. గేటుకు దగ్గరే నడక.',tip:'మంగళ, శుక్ర, ఆదివారాల్లో రద్దీ ఎక్కువ. స్పెషల్ దర్శనం టికెట్ ₹20–50. మధ్యాహ్నం అన్న ప్రసాదం హాల్ ఉంటుంది.',i:'తిరుచ్చి హైవే పక్కన ఎర్ర–బంగారు రంగుల ఆలయ సముదాయం, ఎత్తైన గోపురం.'},
+24:{g:'ఆది కుంభేశ్వరుడు & మంగళాంబిక',p:'బిగ్ బజార్ వీధి దగ్గర వీధి పార్కింగ్ (కారు ~₹30). బస్సులు బస్టాండ్ లేదా మహామహం కోనేరు వైపు ఆపాలి.',tip:'దగ్గరలోని స్వామిమలై (మురుగన్), దారాసురం (ఐరావతేశ్వర) లతో కలిపి చూడండి. సాయంత్రం ప్రశాంతంగా ఉంటుంది. లోపల ఫోటోలపై ఆంక్షలు.',i:'ఎత్తైన గోపురంతో పెద్ద ఆలయం; దగ్గరలోనే మహామహం కోనేరు.'},
+25:{g:'దేవయానై సమేత మురుగన్',p:'సన్నిధి వీధి, కొండ అడుగున పెయిడ్ పార్కింగ్; కారు ~₹30. మదురై నగరానికి ~10 కి.మీ. — మీనాక్షి అమ్మన్‌తో కలిపి సులభం.',tip:'సమయం తక్కువైతే మదురై మీనాక్షి తర్వాత వెంటనే చూడండి. వారాంతాలు, స్కంద షష్టి రోజుల్లో రద్దీ. చెప్పులు స్టాండ్‌లో (₹5).',i:'వెనుక తిరుపరంకుండ్రం కొండతో రాతి గుహ ఆలయం.'},
+26:{g:'తాణుమాలయన్ (శివ–విష్ణు–బ్రహ్మ ఒకే రూపం)',p:'కోనేరు దగ్గర చిన్న పెయిడ్ పార్కింగ్; కారు ~₹20–40. కన్యాకుమారికి కేవలం ~12 కి.మీ. — త్వరగా చూసే అదనపు గుడి.',tip:'లోపల పురుషులు షర్ట్ తీయాలి (ముండు/ధోతి మంచిది). గర్భగుడిలో ఫోన్లు/కెమెరాలు అనుమతి లేదు; క్లోక్ రూమ్ ఉంది.',i:'134 అడుగుల గోపురం, సంగీత స్తంభాలు, లోపల భారీ హనుమాన్ విగ్రహం.'},
+27:{g:'గురువాయూరప్పన్ (శ్రీకృష్ణుడు)',p:'తూర్పు నడ, శ్రీకృష్ణ కాలేజ్ మైదానం దగ్గర బహుళ అంతస్తుల, బయట పెయిడ్ పార్కింగ్; కారు ~₹30–50. బస్సులు/టెంపోలు ~1 కి.మీ. దూరంలో నిర్దేశిత చోట్ల ఆపాలి.',tip:'కఠినం: పురుషులు షర్ట్ తీసి ముండు కట్టాలి; ఫోన్లు, ఎలక్ట్రానిక్స్ లోపలికి అనుమతి లేదు (ఉచిత క్లోక్ రూమ్). హిందువులకు మాత్రమే ప్రవేశం. వారాంతాల్లో క్యూ 1–3 గంటలు.',i:'ఎత్తైన బంగారు ధ్వజస్తంభం, పెద్ద దీపస్తంభంతో కేరళ శైలి గుడి; గోపురం లేదు, వాలు పైకప్పులు.'},
+28:{g:'వడక్కున్నాథన్ (శివుడు)',p:'స్వరాజ్ రౌండ్, తెక్కింకాడు మైదానం చుట్టూ పెయిడ్ పార్కింగ్; కారు ~₹30–50. త్రిస్సూర్ పూరం సమయంలో విపరీత రద్దీ.',tip:'పురుషులు: ముండు మాత్రమే. ఫోన్లు, బ్యాగులు, కెమెరాలు లోపలికి అనుమతి లేదు; బయట ఉచిత క్లోక్ రూమ్. హిందువులకు మాత్రమే ప్రవేశం.',i:'స్వరాజ్ రౌండ్ వద్ద ఎత్తైన దిబ్బపై గోడల కేరళ గుడి, నాలుగు పెద్ద ద్వారాలు.'},
+29:{g:'భగవతి (రాజరాజేశ్వరి)',p:'గుడి పక్కన, చొట్టానిక్కర–కొచ్చి రోడ్డులో పెయిడ్ పార్కింగ్; కారు ~₹30–50. శుక్రవారాలు, నవరాత్రుల్లో రద్దీ.',tip:'పురుషులు: ముండు, షర్ట్ వద్దు. ఫోన్లు/కెమెరాలు లోపలికి అనుమతి లేదు. కొచ్చికి ~20 కి.మీ. — ఎరుమేలి దారిలో మంచి విరామ చోటు.',i:'పవిత్ర కోనేరు, ఎత్తైన ధ్వజస్తంభంతో కేరళ శైలి ఆలయ సముదాయం.'},
+30:{g:'వైకత్తప్పన్ (శివుడు)',p:'గుడి ప్రాంగణం, వైకం బోట్ జెట్టీ దగ్గర ఉచిత/పెయిడ్ పార్కింగ్; కారు ~₹20–40. రద్దీ లేని రోజుల్లో బస్సులకూ చోటు సరిపోతుంది.',tip:'మధ్యాహ్నం సుమారు ఉచిత భోజనం (ప్రాతల్) — త్వరగా క్యూలో నిలవండి. పురుషులు: ముండు, షర్ట్ వద్దు. గర్భగుడి ప్రాంతంలో ఫోన్లు అనుమతి లేదు.',i:'విశాల ప్రాంగణాలు, ఎత్తైన ద్వారంతో పెద్ద కేరళ శైలి శివాలయం.'},
+31:{g:'ఏట్టుమానూరప్పన్ (శివుడు)',p:'గుడి సందులు, ఏట్టుమానూర్ బస్టాండ్ దగ్గర పెయిడ్/ఉచిత పార్కింగ్; కారు ~₹30. కొట్టాయం నుంచి ఎరుమేలి దారిలో దగ్గరే.',tip:'పురుషులు: ముండు/ధోతి, షర్ట్ వద్దు. గర్భగుడిలో ఫోన్లు అనుమతి లేదు. ఆలప్పుళ–ఎరుమేలి మధ్య సులభమైన విరామం.',i:'కేరళ కుడ్య చిత్రాలు, పాత చెక్క పైకప్పులు, బంగారు ఏనుగు విగ్రహాలు.'},
+32:{g:'పార్థసారథి (శ్రీకృష్ణుడు)',p:'గుడి దగ్గర, NH 66 వైపు ఉచిత మరియు పెయిడ్ పార్కింగ్; కారు ~₹20–40. పండుగలు లేని రోజుల్లో విశాలంగా ఉంటుంది.',tip:'క౗ంటర్‌లో పాలపాయసం నైవేద్యం బుక్ చేసుకోండి. పురుషులు: ముండు, షర్ట్ వద్దు. గర్భగుడిలో ఫోన్లు అనుమతి లేదు.',i:'రాగి పైకప్పు గర్భగుడి, ముందు పొడవైన మండపం; ప్రవేశం దగ్గర పాలపాయసం క౗ంటర్.'}
+};
+function fmt(m){m%=1440;const h=Math.floor(m/60),mi=m%60,hh=(h%12||12)+':'+String(mi).padStart(2,'0');if(S.lang==='te'){const p=h<5?'తె.':h<12?'ఉ.':h<16?'మ.':h<20?'సా.':'రా.';return p+' '+hh}return hh+' '+(h>=12?'PM':'AM')}
+const LN=['గుంటూరు / కాజా','చెన్నై','మదురై','తిరువనంతపురం','ఎరుమేలి'],ln=i=>S.lang==='te'?LN[i]:LOCS[i][0];
+function locSel(){$('loc').innerHTML=`<option value=''>${t('startFrom')}…</option>`+(S.label==='gps'?`<option value='gps' selected>${t('myloc')}</option>`:'')+LOCS.map((l,i)=>`<option value='${i}' ${S.label===String(i)?'selected':''}>${ln(i)}</option>`).join('')}
+function stat(){$('stat').textContent=S.pos?`${t('locOk')} ${S.label==='gps'?t('myloc'):ln(+S.label)}`:t('noloc')}
+const ICO={all:`<svg viewBox='0 0 24 24'><rect x='3' y='3' width='7.5' height='7.5' rx='1.5'/><rect x='13.5' y='3' width='7.5' height='7.5' rx='1.5'/><rect x='3' y='13.5' width='7.5' height='7.5' rx='1.5'/><rect x='13.5' y='13.5' width='7.5' height='7.5' rx='1.5'/></svg>`,tn:`<svg viewBox='0 0 24 24'><path d='M3 21h18M5 21v-3h14v3M7 18v-3h10v3M9 15v-3h6v3M11 12V9h2v3M12 9V5M10.5 5h3'/></svg>`,kl:`<svg viewBox='0 0 24 24'><path d='M2 12l10-7 10 7M5 11v9h14v-9M9.5 20v-5h5v5M12 3v2'/></svg>`,map:`<svg viewBox='0 0 24 24'><circle cx='6' cy='18' r='2.2'/><circle cx='18' cy='6' r='2.2'/><path d='M6 15.8C6 9 18 15 18 8.2'/></svg>`,plan:`<svg viewBox='0 0 24 24'><path d='M3 8h18v8H3zM7 8v3.5M11 8v5M15 8v3.5M19 8v5'/></svg>`};
+function tabs(){const n={all:T.length,tn:T.filter(x=>x.s==='TN').length,kl:T.filter(x=>x.s==='KL').length},defs=[['all',t('all')],['tn',t('tn')],['kl',t('kl')],['map',t('mapt')],['plan',t('planT')]];
+ $('tabs').innerHTML=defs.map(([k,l])=>`<button class='tab ${S.tab===k?'on':''}' data-t='${k}'>${ICO[k]}<span>${l}</span></button>`).join('');
+ const h=defs.find(d=>d[0]===S.tab);$('hd').innerHTML=`<h2>${h?h[1]:''}</h2>${n[S.tab]!=null?`<span class='cnt'>${n[S.tab]} ${t('tcount')}</span>`:''}`}
+/* ---- v4: clean map pins + My Journey (saved on this phone) ---- */
+Object.assign(L.en,{jT:'My Journey',jHero:'Record your yatra',jDesc:'Start your yatra. With GPS on, the app records the temples you reach and the kilometres you travel. Everything is saved only on this phone.',jStartB:'▶ Start Yatra',jEndB:'■ End Yatra',jReach:'📍 I reached here',jKeep:'Keep screen on while travelling (uses more battery)',jKm:'Distance',jPlaces:'Temples reached',jTime:'Time',jStart:'Yatra started',jNow:'You are here now',jSince:'since last temple',jGpsOff:'GPS is off — recording is paused. Turn GPS on.',jKeepOpen:'Keep this app open while travelling. Phones pause GPS when an app is closed.',jPick:'Choose the temple you reached',jNoPos:'Waiting for your GPS location…',jPast:'Past yatras',jNone:'No temples recorded yet.',jShare:'Share summary',jExp:'Save file',jClr:'Clear history',jClr2:'Tap again to delete all',hrU:'h',minU:'m',jShT:'My Sabarimala yatra',jPlacesS:'temples',jPrivacy:'Saved only on this phone',legend:'Pins are approximate. Tap a pin for its name.'});
+Object.assign(L.te,{jT:'నా యాత్ర',jHero:'మీ యాత్రను నమోదు చేసుకోండి',jDesc:'యాత్ర మొదలుపెట్టండి. GPS ఆన్‌లో ఉంటే, మీరు చేరిన క్షేత్రాలు, ప్రయాణించిన కిలోమీటర్లు యాప్ నమోదు చేస్తుంది. అవన్నీ ఈ ఫోన్‌లోనే మాత్రం సేవ్ అవుతాయి.',jStartB:'▶ యాత్ర మొదలు',jEndB:'■ యాత్ర ముగించు',jReach:'📍 నేను ఇక్కడికి చేరాను',jKeep:'ప్రయాణంలో స్క్రీన్ ఆన్‌లో ఉంచు (బ్యాటరీ ఎక్కువ వాడుతుంది)',jKm:'ప్రయాణించిన దూరం',jPlaces:'చేరిన క్షేత్రాలు',jTime:'సమయం',jStart:'యాత్ర మొదలైంది',jNow:'మీరు ఇప్పుడు ఇక్కడ',jSince:'చివరి క్షేత్రం నుంచి',jGpsOff:'GPS ఆఫ్‌లో ఉంది — నమోదు ఆగింది. GPS ఆన్ చేయండి.',jKeepOpen:'ప్రయాణంలో ఈ యాప్‌ను తెరిచి ఉంచండి. యాప్ మూసేస్తే ఫోన్ GPS ఆపేస్తుంది.',jPick:'మీరు చేరిన క్షేత్రాన్ని ఎంచుకోండి',jNoPos:'GPS స్థానం కోసం వేచి ఉంది…',jPast:'గత యాత్రలు',jNone:'ఇంకా క్షేత్రాలు నమోదు కాలేదు.',jShare:'సారాంశం షేర్ చేయి',jExp:'ఫైల్ సేవ్ చేయి',jClr:'చరిత్ర తొలగించు',jClr2:'అన్నీ తొలగించడానికి మళ్ళీ నొక్కండి',hrU:' గం.',minU:' ని.',jShT:'నా శబరిమల యాత్ర',jPlacesS:'క్షేత్రాలు',jPrivacy:'ఈ ఫోన్‌లో మాత్రమే సేవ్ అవుతుంది',legend:'పిన్ల స్థానాలు సుమారుగానే. పేరు చూడటానికి పిన్ నొక్కండి.'});
+ICO.trip=`<svg viewBox='0 0 24 24'><path d='M5 21V4M5 4h11l-2 4 2 4H5'/></svg>`;
+function paint(){S.tab==='map'?mapView():S.tab==='plan'?plan():S.tab==='trip'?tripView():list()}
+function tabs(){const n={all:T.length,tn:T.filter(x=>x.s==='TN').length,kl:T.filter(x=>x.s==='KL').length},defs=[['all',t('all')],['tn',t('tn')],['kl',t('kl')],['map',t('mapt')],['plan',t('planT')],['trip',t('jT')]];
+ $('tabs').innerHTML=defs.map(([k,l])=>`<button class='tab ${S.tab===k?'on':''}' data-t='${k}'>${ICO[k]}<span>${l}</span></button>`).join('');
+ const h=defs.find(d=>d[0]===S.tab);$('hd').innerHTML=`<h2>${h?h[1]:''}</h2>${n[S.tab]!=null?`<span class='cnt'>${n[S.tab]} ${t('tcount')}</span>`:''}`}
+function routeSvg(o,W,H,big){
+ const pts=[{la:S.pos[0],ln:S.pos[1],u:1}].concat(o.map((z,i)=>({la:z.x.la,ln:z.x.ln,z,i})));
+ const la=pts.map(p=>p.la),lo=pts.map(p=>p.ln),la0=Math.min(...la),la1=Math.max(...la),lo0=Math.min(...lo),lo1=Math.max(...lo),kx=Math.cos((la0+la1)/2*Math.PI/180);
+ const r=big?16:13,sx=Math.max((lo1-lo0)*kx,0.02),sy=Math.max(la1-la0,0.02),pad=r+20,sc=Math.min((W-2*pad)/sx,(H-2*pad)/sy),ox=(W-sx*sc)/2,oy=(H-sy*sc)/2;
+ pts.forEach(p=>{p.x=ox+(p.ln-lo0)*kx*sc;p.y=oy+(la1-p.la)*sc});
+ for(let it=0;it<40;it++){let mv=false;for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){const dx=pts[b].x-pts[a].x,dy=pts[b].y-pts[a].y,d=Math.hypot(dx,dy),min=r*2+6;if(d<min){const k=(min-d)/2+.5,ux=d?dx/d:1,uy=d?dy/d:0;pts[a].x-=ux*k;pts[a].y-=uy*k;pts[b].x+=ux*k;pts[b].y+=uy*k;mv=true}}pts.forEach(p=>{p.x=Math.min(Math.max(p.x,r+6),W-r-6);p.y=Math.min(Math.max(p.y,r+6),H-r-6)});if(!mv)break}
+ let s=`<svg viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid meet' xmlns='http://www.w3.org/2000/svg'><rect width='${W}' height='${H}' rx='14' style='fill:var(--tl2)'/>`;
+ for(let g=1;g<6;g++){s+=`<line x1='${g*W/6}' y1='0' x2='${g*W/6}' y2='${H}' style='stroke:var(--bd)' stroke-width='1' opacity='.6'/><line x1='0' y1='${g*H/6}' x2='${W}' y2='${g*H/6}' style='stroke:var(--bd)' stroke-width='1' opacity='.6'/>`}
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];s+=`<line x1='${a.x}' y1='${a.y}' x2='${b.x}' y2='${b.y}' stroke='#e8890c' stroke-width='${big?4:3}' stroke-linecap='round' stroke-dasharray='${big?'10 7':'8 6'}'/>`}
+ pts.forEach(p=>{if(p.u)s+=`<circle cx='${p.x}' cy='${p.y}' r='${r+7}' fill='#1a73e8' opacity='.22'/><circle cx='${p.x}' cy='${p.y}' r='${r-4}' fill='#1a73e8' stroke='#fff' stroke-width='3'/>`;
+  else s+=`<g${big?` data-r='${p.i}' style='cursor:pointer'`:''}><circle cx='${p.x}' cy='${p.y}' r='${r+(big&&S.rsel===p.i?4:0)}' fill='${p.z.x.s==='KL'?'#0f6b6b':'#c9710a'}' stroke='#fff' stroke-width='3'/><text x='${p.x}' y='${p.y+5}' text-anchor='middle' font-size='${big?15:13}' font-weight='800' fill='#fff'>${p.i+1}</text></g>`});
+ pts.forEach(p=>{if(big&&p.z&&S.rsel===p.i){const lab=shortN(p.z.x),w=lab.length*8+18,lx=Math.min(Math.max(p.x-w/2,4),W-w-4),ly=p.y-r-34<4?p.y+r+8:p.y-r-34;s+=`<rect x='${lx}' y='${ly}' width='${w}' height='26' rx='9' style='fill:var(--card);stroke:var(--sf)' stroke-width='1.5'/><text x='${lx+w/2}' y='${ly+18}' text-anchor='middle' font-size='14' font-weight='700' style='fill:var(--ink)'>${esc(lab)}</text>`}});
+ return s+'</svg>'}
+function mapView(){
+ if(!S.pos){$('list').innerHTML=`<div class='note'>${t('gpsNeed')}</div>`;return}
+ const o=near5();let tot=0;o.forEach(z=>tot+=z.leg);
+ let h=`<div class='sum'><div><b>${t('r5T')}</b></div><div class='meta'>${t('r5note')}</div></div><div class='mapbox'>${routeSvg(o,360,340,0)}</div><div class='meta' style='margin:6px 2px'>🔵 ${t('you')} · 🟠 ${t('tn')} · 🟢 ${t('kl')} — ${t('legend')}</div><button class='btn p' data-fs='1' style='width:100%;margin:8px 0 12px'>${t('openFs')}</button>`;
+ o.forEach((z,i)=>{h+=`<div class='drow ${z.x.s==='KL'?'kl':''}'><span class='dn'>${i+1}</span><span class='dnm'>${esc(nm(z.x))}<small>${esc(alt(z.x))}</small><small>${i?t('fromPrev'):t('fy')} · ${kmF(z.leg)} · ${rdF(z.leg)}</small></span><a class='btn s' style='flex:none;width:auto;padding:0 14px;min-height:42px' href='${dirUrl(z.x)}' target='_blank' rel='noopener'>🧭</a></div>`});
+ $('list').innerHTML=h+`<div class='kv'><span>${t('totalR')}</span><b>${kmF(tot)} · ${rdF(tot)}</b></div>`}
+/* ---- My Journey ---- */
+const JK='sy_trip',JH='sy_trips',NL=String.fromCharCode(10);
+let J=ls.get(JK,null)||{active:false,visits:[],dist:0,last:null,cur:null,start:0,end:0,keep:false};
+S.jopen=-1;S.jpick=false;S.jclr=false;
+const jSave=()=>ls.set(JK,J),kmJ=d=>(d<10?d.toFixed(1):Math.round(d))+' '+t('km'),tm=ts=>new Date(ts).toLocaleString(S.lang==='te'?'te-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),dur=ms=>{const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return h?h+t('hrU')+' '+(m%60)+t('minU'):m+t('minU')};
+let wl=null;
+async function wakeOn(){try{if('wakeLock' in navigator){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function wakeOff(){try{wl&&wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&J.active&&J.keep&&!wl)wakeOn()});
+function addVisit(x){J.visits.push({id:x.id,t:Date.now(),cum:J.dist,la:x.la,ln:x.ln})}
+function tripFix(p){if(!J.active)return;const la=p.coords.latitude,ln=p.coords.longitude,acc=p.coords.accuracy||0,now=Date.now();if(acc>200)return;
+ if(!J.last){J.last={la,ln,t:now}}else{const d=hav(J.last.la,J.last.ln,la,ln);if(d>=0.08){J.dist+=d;J.last={la,ln,t:now}}}
+ J.cur={la,ln,t:now};T.forEach(x=>{if(hav(la,ln,x.la,x.ln)<=0.5&&!J.visits.some(v=>v.id===x.id&&now-v.t<21600000))addVisit(x)});
+ jSave();if(S.tab==='trip')tripView()}
+function tripStart(){J={active:true,visits:[],dist:0,last:null,cur:null,start:Date.now(),end:0,keep:J.keep};jSave();S.jpick=false;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(!S.gpsOn){S.label='';startGps()}if(J.keep)wakeOn();tripView()}
+function tripEnd(){J.active=false;J.end=Date.now();const hs=ls.get(JH,[]);hs.unshift(JSON.parse(JSON.stringify(J)));ls.set(JH,hs.slice(0,20));J={active:false,visits:[],dist:0,last:null,cur:null,start:0,end:0,keep:J.keep};jSave();wakeOff();S.jopen=0;S.jpick=false;tripView()}
+function tripTl(tr,live){const V=tr.visits;let h=`<div class='st'><div class='rail'><button class='dot'>▶</button></div><div><div class='srow'><span>${t('jStart')}</span><small>${tm(tr.start)}</small></div></div></div>`,pc=0,pt=tr.start;
+ V.forEach((v,i)=>{const x=T.find(y=>y.id===v.id);if(!x)return;const k=x.s==='KL'?'kl':'';h+=`<div class='lg ${k}'><div></div><div class='lgt'>↓ ${kmJ(v.cum-pc)} · ${dur(v.t-pt)}</div></div><div class='st ${k}'><div class='rail'><button class='dot'>${i+1}</button></div><div><div class='srow'><span>${esc(nm(x))}</span><small>${tm(v.t)}</small></div></div></div>`;pc=v.cum;pt=v.t});
+ if(live)h+=`<div class='lg'><div></div><div class='lgt'>↓ ${kmJ(Math.max(0,tr.dist-pc))} ${t('jSince')}</div></div><div class='st here'><div class='rail'><button class='dot'>📍</button></div><div><div class='srow'><span>${t('jNow')}</span></div></div></div>`;
+ return h}
+function tripText(tr){return '🔱 '+t('jShT')+NL+kmJ(tr.dist)+' · '+tr.visits.length+' '+t('jPlacesS')+' · '+dur((tr.end||Date.now())-tr.start)+NL+tr.visits.map((v,i)=>{const x=T.find(y=>y.id===v.id);return (i+1)+'. '+(x?nm(x):v.id)+' – '+tm(v.t)}).join(NL)+NL+APP_URL}
+async function tripShare(){const hs=ls.get(JH,[]),tr=S.jopen>=0&&hs[S.jopen]?hs[S.jopen]:(J.active||J.visits.length?J:hs[0]);if(!tr)return;const txt=tripText(tr);try{if(navigator.share){await navigator.share({title:t('jShT'),text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+function tripExport(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({current:J,history:ls.get(JH,[])},null,1)],{type:'application/json'}));a.download='sabarimala-yatra-journey.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function tripView(){const hs=ls.get(JH,[]);let h='';const keep=`<label class='chk'><input type='checkbox' data-jk='1' ${J.keep?'checked':''}><span>${t('jKeep')}</span></label>`;
+ if(!J.active){h+=`<div class='sum'><div class='jh'>${t('jHero')}</div><p class='meta' style='margin:0 0 10px'>${t('jDesc')}</p>${keep}<button class='btn p' data-j='start' style='width:100%;margin-top:8px'>${t('jStartB')}</button><p class='meta' style='margin:10px 0 0'>🔒 ${t('jPrivacy')}</p></div>`}
+ else{const el=Date.now()-J.start;h+=`<div class='jst'><div><b>${kmJ(J.dist)}</b><small>${t('jKm')}</small></div><div><b>${J.visits.length}</b><small>${t('jPlaces')}</small></div><div><b>${dur(el)}</b><small>${t('jTime')}</small></div></div>`;
+  h+=S.gpsOn?`<div class='note'>${t('jKeepOpen')}</div>`:`<div class='note' style='background:var(--nob);color:var(--no)'>${t('jGpsOff')}</div>`;
+  h+=`<div class='acts'><button class='btn p' data-j='reach'>${t('jReach')}</button><button class='btn s' data-j='end'>${t('jEndB')}</button></div>`;
+  if(S.jpick){const pos=J.cur||(S.pos&&{la:S.pos[0],ln:S.pos[1]});if(!pos)h+=`<div class='note' style='margin-top:10px'>${t('jNoPos')}</div>`;else{h+=`<div class='meta' style='margin:12px 2px 6px'><b>${t('jPick')}</b></div>`;T.map(x=>({x,d:hav(pos.la,pos.ln,x.la,x.ln)})).sort((a,b)=>a.d-b.d).slice(0,3).forEach(z=>{h+=`<button class='drow ${z.x.s==='KL'?'kl':''}' data-j='mark:${z.x.id}'><span class='dn'>${z.x.id}</span><span class='dnm'>${esc(nm(z.x))}<small>${esc(alt(z.x))}</small></span><span class='dd'>${kmF(z.d)}</span></button>`})}}
+  h+=`<div style='margin:10px 0'>${keep}</div>`+tripTl(J,true)}
+ if(hs.length){h+=`<div class='hd' style='margin-top:18px'><h2 style='font-size:22px'>${t('jPast')}</h2></div>`;hs.forEach((tr,i)=>{h+=`<div class='sum'><button class='srow' data-j='open:${i}'><span>${tm(tr.start)}</span><small>${kmJ(tr.dist)} · ${tr.visits.length} ${t('jPlacesS')} · ${dur((tr.end||tr.start)-tr.start)}</small></button>${S.jopen===i?(tr.visits.length?'':`<p class='meta'>${t('jNone')}</p>`)+tripTl(tr,false):''}</div>`})}
+ if(hs.length||J.visits.length){h+=`<div class='acts' style='margin-top:12px'><button class='btn s' data-j='share'>${t('jShare')}</button><button class='btn s' data-j='export'>${t('jExp')}</button></div><div class='acts'><button class='btn s' data-j='clear'>${S.jclr?t('jClr2'):t('jClr')}</button></div>`}
+ $('list').innerHTML=h}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-j]');if(!g)return;const a=g.dataset.j;if(a==='start')tripStart();else if(a==='end')tripEnd();else if(a==='reach'){S.jpick=!S.jpick;tripView()}else if(a.startsWith('mark:')){const x=T.find(y=>y.id===+a.slice(5));if(x){addVisit(x);jSave()}S.jpick=false;tripView()}else if(a.startsWith('open:')){const i=+a.slice(5);S.jopen=S.jopen===i?-1:i;tripView()}else if(a==='share')tripShare();else if(a==='export')tripExport();else if(a==='clear'){if(S.jclr){ls.set(JH,[]);S.jclr=false;S.jopen=-1}else S.jclr=true;tripView()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.jk){J.keep=e.target.checked;jSave();if(J.active){J.keep?wakeOn():wakeOff()}}});
+/* ---- v5: shortest route order, Sabarimala note ---- */
+Object.assign(L.en,{sabNote:'Sabarimala: vehicles are not allowed beyond Nilakkal. Nilakkal to Pamba is about 20 km by KSRTC bus, then about 4.5 km on foot. Distances shown here are measured in a straight line, so the real travel distance to Sabarimala is much longer.'});
+Object.assign(L.te,{sabNote:'శబరిమల: నిలక్కల్ దాటి వాహనాలకు అనుమతి లేదు. నిలక్కల్ → పంపా సుమారు 20 కి.మీ. (KSRTC బస్సు), ఆ తర్వాత సుమారు 4.5 కి.మీ. నడక. ఇక్కడ చూపిన దూరాలు నేరుగా కొలిచినవి; శబరిమలకు అసలు ప్రయాణ దూరం చాలా ఎక్కువ.'});
+function near5(){if(!S.pos)return null;const c=T.map(x=>({x,d:dist(x)})).sort((a,b)=>a.d-b.d).slice(0,5),P=(a,b)=>hav(a.la,a.ln,b.la,b.ln),start={la:S.pos[0],ln:S.pos[1]};let best=null,bl=1e12;
+ const perm=(arr,out)=>{if(!arr.length){let l=0,cur=start;out.forEach(o=>{l+=P(cur,o.x);cur=o.x});if(l<bl){bl=l;best=out.slice()}return}arr.forEach((o,i)=>perm(arr.filter((_,j)=>j!==i),out.concat([o])))};
+ perm(c,[]);let cur=start;return best.map(o=>{const leg=P(cur,o.x);cur=o.x;return {x:o.x,d:o.d,leg}})}
+const _mv=mapView;mapView=function(){_mv();const o=S.pos&&near5();if(o&&o.some(z=>z.x.id===19||z.x.id===20))$('list').innerHTML=`<div class='note'>${t('sabNote')}</div>`+$('list').innerHTML};
+const _pl=plan;plan=function(){_pl();if(S.dsel===19||S.dsel===20)$('list').innerHTML=`<div class='note'>${t('sabNote')}</div>`+$('list').innerHTML};
+const _fr=fsRender;fsRender=function(){_fr();const o=near5(),s=o&&S.rsel>=0?o[S.rsel]:null;if(s&&(s.x.id===19||s.x.id===20))$('fs').innerHTML=$('fs').innerHTML.replace("<div class='fsb'>",`<div class='fsb'><div class='note'>${t('sabNote')}</div>`)};
+/* ---- automatic GPS ---- */
+let wid=null,lastR=0;
+function refresh(first){if(first){locSel();tabs()}gpsUi();stat();sortrow();paint()}
+function startGps(){S.gpsOn=true;gpsUi();if(!navigator.geolocation){$('stat').textContent=t('gpsFail');return}S.manual=false;
+ try{if(wid!=null)navigator.geolocation.clearWatch(wid);wid=navigator.geolocation.watchPosition(p=>{tripFix(p);if(S.manual)return;const first=S.label!=='gps';S.pos=[p.coords.latitude,p.coords.longitude];S.label='gps';if(first)S.sort='near';const n=Date.now();if(first||n-lastR>20000){lastR=n;refresh(first)}},er=>{if(er&&er.code===1){S.gpsOn=false;gpsUi()}if(!S.pos)$('stat').textContent=t('gpsFail')},{enableHighAccuracy:true,maximumAge:30000,timeout:25000})}catch(e){}}
+$('gps').onclick=()=>{if(S.gpsOn)stopGps();else{S.label='';startGps()}};
+const oc=$('loc').onchange;$('loc').onchange=e=>{const v=e.target.value;S.manual=v!==''&&v!=='gps';if(S.manual){S.gpsOn=false;if(!J.active){try{navigator.geolocation.clearWatch(wid)}catch(er){}wid=null}gpsUi()}oc(e)};
+/* ---- real photo per temple: bundled img/ID.jpg, else fetched once (Wikipedia) and saved offline ---- */
+const WQ={1:'Kamakshi Amman Temple Kanchipuram',2:'Sripuram Golden Temple Vellore',3:'Arunachaleswarar Temple',4:'Thillai Nataraja Temple Chidambaram',5:'Brihadisvara Temple Thanjavur',6:'Ranganathaswamy Temple Srirangam',7:'Palani Murugan Temple',8:'Meenakshi Temple Madurai',9:'Ramanathaswamy Temple Rameswaram',10:'Tiruchendur Murugan Temple',11:'Kanyakumari Amman Temple',12:'Padmanabhaswamy Temple',13:'Attukal Temple',14:'Kulathupuzha Sastha Temple',15:'Aryankavu Dharma Sastha Temple',16:'Achankovil Sastha Temple',17:'Valiyakoikkal Temple Pandalam',18:'Erumeli Vavar Mosque',19:'Nilakkal Sabarimala',20:'Sabarimala Temple',21:'Tiruttani Murugan Temple',22:'Shore Temple Mahabalipuram',23:'Samayapuram Mariamman Temple',24:'Adi Kumbeswarar Temple Kumbakonam',25:'Thiruparankundram Subramaniya Swamy Temple',26:'Suchindram Thanumalayan Temple',27:'Guruvayur Temple',28:'Vadakkunnathan Temple',29:'Chottanikkara Temple',30:'Vaikom Mahadeva Temple',31:'Ettumanoor Mahadeva Temple',32:'Ambalappuzha Sri Krishna Temple'};
+function setPic(id,d){document.querySelectorAll(`.pic[data-id='${id}']`).forEach(p=>{if(!p.querySelector('img')){const s=p.querySelector('svg');s&&s.insertAdjacentHTML('afterend',`<img src='${d}' alt=''>`)}})}
+async function loadImg(x){if(ls.get('sy_im'+x.id,null)||!navigator.onLine)return;try{const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(WQ[x.id]||x.n)}&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*`);const j=await r.json();const pg=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail);if(!pg)return;const b=await (await fetch(pg.thumbnail.source)).blob();const d=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)});ls.set('sy_im'+x.id,d);setPic(x.id,d)}catch(e){}}
+ui();startGps();if(J.active&&J.keep)wakeOn();setTimeout(()=>T.forEach((x,i)=>setTimeout(()=>loadImg(x),i*300)),1500);
+</script>
+</body>
+</html>
