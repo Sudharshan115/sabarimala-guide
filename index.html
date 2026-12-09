@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6b6b">
+<meta name="theme-color" content="#6b1d1d">
 <title>Sabarimala Yatra Guide</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"Sabarimala Yatra Guide","short_name":"Yatra Guide","start_url":".","display":"standalone","background_color":"#fbf6ea","theme_color":"#0f6b6b"}'>
+<link rel='icon' href='data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Ctext%20y=%27.9em%27%20font-size=%2790%27%3E%F0%9F%94%B1%3C/text%3E%3C/svg%3E'>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#fbf6ea;--card:#fffdf7;--ink:#1f2a2a;--mut:#667070;--sf:#e8890c;--sf2:#fff0d6;--tl:#0f6b6b;--tl2:#dff1ef;--ok:#1b7a43;--okb:#dff3e6;--wn:#a35d00;--wnb:#ffe9c2;--no:#a3302b;--nob:#fbdedb;--bd:#eadfc6;--sh:0 2px 10px rgba(80,55,10,.08)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121816;--card:#1b2421;--ink:#f1ece0;--mut:#a5b0ab;--sf2:#3a2a10;--tl2:#16403f;--okb:#17372a;--wnb:#40300f;--nob:#3f1d1b;--bd:#2c3935;--ok:#6fd49a;--wn:#f0b45c;--no:#f09a94;--tl:#5cc4c0;--sh:none}}
@@ -665,6 +666,11 @@ function support(){$('shr').textContent=t('shareB');const sp=$('spt'),on=SHOW_SU
  $('sup').innerHTML=h;
  if(on&&$('cpy'))$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(UPI)}catch(e){}$('cpy').textContent=t('copied')};
  const d=$('dis');if(d&&d.classList.contains('show'))disShow()}
+/* ---- v7: photo download limited so phone storage never fills ---- */
+const IMG_MAX=130000,IMG_BUDGET=1200000;
+function imgUsed(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sy_im')&&k!=='sy_imf')n+=(localStorage.getItem(k)||'').length}}catch(e){}return n}
+async function loadImg(x){if(x.id<=10||ls.get('sy_im'+x.id,null)||!navigator.onLine)return;const f=ls.get('sy_imf',{});if(f[x.id]&&Date.now()-f[x.id]<864e5)return;const fail=()=>{f[x.id]=Date.now();ls.set('sy_imf',f)};
+ try{const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(WQ[x.id]||x.n)}&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*`);const j=await r.json();const pg=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail);if(!pg)return fail();const b=await (await fetch(pg.thumbnail.source)).blob();const d=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});if(d.length>IMG_MAX||imgUsed()+d.length>IMG_BUDGET)return fail();ls.set('sy_im'+x.id,d);setPic(x.id,d)}catch(e){fail()}}
 /* ---- automatic GPS ---- */
 let wid=null,lastR=0;
 function refresh(first){if(first){locSel();tabs()}gpsUi();stat();sortrow();paint()}
@@ -675,7 +681,7 @@ const oc=$('loc').onchange;$('loc').onchange=e=>{const v=e.target.value;S.manual
 /* ---- real photo per temple: bundled img/ID.jpg, else fetched once (Wikipedia) and saved offline ---- */
 const WQ={1:'Kamakshi Amman Temple Kanchipuram',2:'Sripuram Golden Temple Vellore',3:'Arunachaleswarar Temple',4:'Thillai Nataraja Temple Chidambaram',5:'Brihadisvara Temple Thanjavur',6:'Ranganathaswamy Temple Srirangam',7:'Palani Murugan Temple',8:'Meenakshi Temple Madurai',9:'Ramanathaswamy Temple Rameswaram',10:'Tiruchendur Murugan Temple',11:'Kanyakumari Amman Temple',12:'Padmanabhaswamy Temple',13:'Attukal Temple',14:'Kulathupuzha Sastha Temple',15:'Aryankavu Dharma Sastha Temple',16:'Achankovil Sastha Temple',17:'Valiyakoikkal Temple Pandalam',18:'Erumeli Vavar Mosque',19:'Nilakkal Sabarimala',20:'Sabarimala Temple',21:'Tiruttani Murugan Temple',22:'Shore Temple Mahabalipuram',23:'Samayapuram Mariamman Temple',24:'Adi Kumbeswarar Temple Kumbakonam',25:'Thiruparankundram Subramaniya Swamy Temple',26:'Suchindram Thanumalayan Temple',27:'Guruvayur Temple',28:'Vadakkunnathan Temple',29:'Chottanikkara Temple',30:'Vaikom Mahadeva Temple',31:'Ettumanoor Mahadeva Temple',32:'Ambalappuzha Sri Krishna Temple'};
 function setPic(id,d){document.querySelectorAll(`.pic[data-id='${id}']`).forEach(p=>{if(!p.querySelector('img')){const s=p.querySelector('svg');s&&s.insertAdjacentHTML('afterend',`<img src='${d}' alt=''>`)}})}
-async function loadImg(x){if(ls.get('sy_im'+x.id,null)||!navigator.onLine)return;try{const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(WQ[x.id]||x.n)}&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*`);const j=await r.json();const pg=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail);if(!pg)return;const b=await (await fetch(pg.thumbnail.source)).blob();const d=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)});ls.set('sy_im'+x.id,d);setPic(x.id,d)}catch(e){}}
+async function loadImgOld(x){if(ls.get('sy_im'+x.id,null)||!navigator.onLine)return;try{const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(WQ[x.id]||x.n)}&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*`);const j=await r.json();const pg=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail);if(!pg)return;const b=await (await fetch(pg.thumbnail.source)).blob();const d=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)});ls.set('sy_im'+x.id,d);setPic(x.id,d)}catch(e){}}
 ui();startGps();if(!ls.get('sy_dis',0))disShow();if(J.active&&J.keep)wakeOn();setTimeout(()=>T.forEach((x,i)=>setTimeout(()=>loadImg(x),i*300)),1500);
 </script>
 </body>
